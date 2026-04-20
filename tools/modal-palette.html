@@ -672,7 +672,10 @@ function handleAnswer(btn, chosen, correct, item) {
   feedbackLabel.textContent = isCorrect ? '✓ Well done' : '✗ Not quite';
   feedbackText.textContent  = isCorrect
     ? (item.feedback_correct || correct.note)
-    : (item.feedback_wrong   || `"${correct.word}" is the best fit here: ${correct.note}`);
+    : (item.feedback_wrong   ||
+       (chosen.note
+         ? `${chosen.note} — "${correct.word}" fits better here: ${correct.note}`
+         : `"${correct.word}" is the best fit here: ${correct.note}`));
 
   // Score & dots
   if (isCorrect) scoreCorrect++; else scoreWrong++;

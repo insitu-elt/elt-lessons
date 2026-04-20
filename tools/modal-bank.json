@@ -1,10 +1,10 @@
 {
   "_schema": "1.0",
   "_notes": [
-    "modal-bank.json \u2014 BELLA Modal Nuance Explorer",
+    "modal-bank.json — BELLA Modal Nuance Explorer",
     "Colours are fixed to MODAL FUNCTION, not individual sentences.",
     "Every modal word maps to a consistent hex/bg pair via the palette below.",
-    "The 'palette' object is the single source of truth \u2014 the HTML tool reads it.",
+    "The 'palette' object is the single source of truth — the HTML tool reads it.",
     "CEFR: A2 | B1 | B2 | C1",
     "Register: neutral | formal | colloquial | written",
     "Families: certainty | possibility | obligation | permission | advice | volition | habit | functional",
@@ -249,11 +249,11 @@
       "cefr_min": "B2"
     },
     "speculation_present": {
-      "label": "Speculation \u00b7 present",
+      "label": "Speculation · present",
       "cefr_min": "B1"
     },
     "speculation_past": {
-      "label": "Speculation \u00b7 past",
+      "label": "Speculation · past",
       "cefr_min": "B2"
     },
     "advice": {
@@ -261,7 +261,7 @@
       "cefr_min": "A2"
     },
     "criticism_past": {
-      "label": "Criticism \u00b7 past",
+      "label": "Criticism · past",
       "cefr_min": "B2"
     },
     "request": {
@@ -289,11 +289,11 @@
       "cefr_min": "A2"
     },
     "deduction_present": {
-      "label": "Deduction \u00b7 present",
+      "label": "Deduction · present",
       "cefr_min": "B1"
     },
     "deduction_past": {
-      "label": "Deduction \u00b7 past",
+      "label": "Deduction · past",
       "cefr_min": "B2"
     },
     "obligation": {
@@ -321,28 +321,31 @@
           "palette_key": "will",
           "ok": true,
           "gloss": "Confident prediction",
-          "note": "The most neutral choice \u2014 a straightforward promise about the result."
+          "note": "The most neutral choice — a straightforward promise about the result."
         },
         {
           "word": "should",
           "palette_key": "should",
-          "ok": true,
+          "ok": false,
           "gloss": "Reasonable expectation",
-          "note": "Slightly more tentative than 'will'. The outcome is likely but not guaranteed."
+          "note": "'Should' suggests reasonable expectation but is weaker than a confident prediction. In a straightforward encouraging first conditional, 'will' is the natural choice.",
+          "context_error": true
         },
         {
           "word": "might",
           "palette_key": "might",
-          "ok": true,
+          "ok": false,
           "gloss": "Tentative possibility",
-          "note": "Much weaker. The speaker isn't very sure \u2014 feelings are unpredictable."
+          "note": "'Might' introduces unnecessary doubt — as if the speaker isn't sure the employee will feel proud. 'Will' is more encouraging and natural here.",
+          "context_error": true
         },
         {
           "word": "must",
           "palette_key": "must",
-          "ok": true,
+          "ok": false,
           "gloss": "Strong inference",
-          "note": "Sounds almost like a logical conclusion: given how hard you worked, pride is the only possible response."
+          "note": "'Must feel proud' sounds like a command or a logical conclusion, not a natural prediction. 'Will' is the straightforward first conditional choice.",
+          "context_error": true
         },
         {
           "word": "shall",
@@ -358,8 +361,8 @@
         "might",
         "must"
       ],
-      "feedback_correct": "'Will' is the natural choice in a first conditional (an 'if\u2026' sentence about a real future possibility) when the speaker is making a confident prediction about the result. It signals that the speaker genuinely believes the outcome will follow from the condition.",
-      "feedback_wrong": "In a first conditional, the main clause normally uses 'will' to express a confident prediction about what follows from the condition. 'Should' suggests expectation, 'might' introduces doubt, and 'must' implies obligation rather than prediction \u2014 none of these fit a straightforward encouraging statement as well as 'will'."
+      "feedback_correct": "'Will' is the natural choice in a first conditional (an 'if…' sentence about a real future possibility) when the speaker is making a confident prediction about the result. It signals that the speaker genuinely believes the outcome will follow from the condition.",
+      "feedback_wrong": "In a first conditional, the main clause normally uses 'will' to express a confident prediction about what follows from the condition. 'Should' suggests expectation, 'might' introduces doubt, and 'must' implies obligation rather than prediction — none of these fit a straightforward encouraging statement as well as 'will'."
     },
     {
       "id": "cond-002",
@@ -380,35 +383,38 @@
           "palette_key": "will",
           "ok": true,
           "gloss": "Firm plan",
-          "note": "A confident intention \u2014 the picnic is on."
+          "note": "A confident intention — the picnic is on."
         },
         {
           "word": "can",
           "palette_key": "can",
-          "ok": true,
+          "ok": false,
           "gloss": "Possibility opens up",
           "note": "Frames the fine weather as unlocking an option that isn't currently available."
         },
         {
           "word": "could",
           "palette_key": "could",
-          "ok": true,
+          "ok": false,
           "gloss": "Softer suggestion",
-          "note": "A gentle proposal \u2014 more exploratory than 'can', slightly hypothetical in feel."
+          "note": "'Could eat outside' frames it as one option — tentative rather than a confident plan. 'Will' is more decisive.",
+          "context_error": true
         },
         {
           "word": "might",
           "palette_key": "might",
-          "ok": true,
+          "ok": false,
           "gloss": "Undecided",
-          "note": "The speaker hasn't committed yet \u2014 eating outside is one of several options."
+          "note": "'Might' leaves the friends uncommitted even if the weather is fine — which contradicts the sense of a firm plan forming.",
+          "context_error": true
         },
         {
           "word": "should",
           "palette_key": "should",
-          "ok": true,
+          "ok": false,
           "gloss": "Recommendation",
-          "note": "Frames eating outside as the right thing to do \u2014 almost an obligation to enjoy the weather."
+          "note": "'Should eat outside' frames it as an obligation or recommendation — as if they ought to eat outside. That's an odd meaning when they're simply planning.",
+          "context_error": true
         }
       ],
       "sentence_type": "declarative",
@@ -417,8 +423,8 @@
         "might",
         "could"
       ],
-      "feedback_correct": "'Will' expresses a firm, confident plan \u2014 the picnic is definitely on if the weather holds. In a first conditional, 'will' in the main clause signals that the speaker is treating the result as a near-certain outcome of the condition being met.",
-      "feedback_wrong": "While 'could' and 'might' are possible here, they introduce unnecessary doubt \u2014 as if the friends are unsure what they'll do even if the weather is fine. 'Should' implies the speaker thinks eating outside is the right thing to do. 'Will' is the most natural choice for a firm, straightforward plan."
+      "feedback_correct": "'Will' expresses a firm, confident plan — the picnic is definitely on if the weather holds. In a first conditional, 'will' in the main clause signals that the speaker is treating the result as a near-certain outcome of the condition being met.",
+      "feedback_wrong": "While 'could' and 'might' are possible here, they introduce unnecessary doubt — as if the friends are unsure what they'll do even if the weather is fine. 'Should' implies the speaker thinks eating outside is the right thing to do. 'Will' is the most natural choice for a firm, straightforward plan."
     },
     {
       "id": "spec-001",
@@ -439,28 +445,31 @@
           "palette_key": "must",
           "ok": true,
           "gloss": "Near-certain deduction",
-          "note": "The visual evidence is strong. You are highly confident \u2014 perhaps 95% sure."
+          "note": "The visual evidence is strong. You are highly confident — perhaps 95% sure."
         },
         {
           "word": "might",
           "palette_key": "might",
-          "ok": true,
+          "ok": false,
           "gloss": "One possible reality",
-          "note": "About 50-50 \u2014 they might be away, or they might just be out for the evening."
+          "note": "'Might' treats this as open guessing with little evidence. But the dark house, no lights, and no car are strong clues — 'must' uses that evidence more precisely.",
+          "context_error": true
         },
         {
           "word": "could",
           "palette_key": "could",
-          "ok": true,
+          "ok": false,
           "gloss": "Weaker possibility",
-          "note": "Similar to 'might' but slightly more neutral \u2014 flagging something as technically possible without committing."
+          "note": "Similar to 'might' — flags a theoretical possibility without committing to the evidence. With clear visual clues, 'must' is the stronger, more precise choice.",
+          "context_error": true
         },
         {
           "word": "may",
           "palette_key": "may",
-          "ok": true,
+          "ok": false,
           "gloss": "Formal possibility",
-          "note": "Very close in meaning to 'might', just a touch more formal in tone."
+          "note": "'May' is a softer, more formal possibility — it doesn't make full use of the evidence available. 'Must' reflects the confidence the clues justify.",
+          "context_error": true
         },
         {
           "word": "can",
@@ -468,6 +477,13 @@
           "ok": false,
           "gloss": "Incorrect usage",
           "note": "'Can' works for general theoretical possibility ('accidents can happen') but is not used for guessing about a specific, current situation."
+        },
+        {
+          "word": "should",
+          "palette_key": "should",
+          "ok": false,
+          "gloss": "Wrong function here",
+          "note": "'Should be away' expresses expectation — as if you expected them to be on holiday. That's a different meaning from a deduction based on visual evidence."
         }
       ],
       "sentence_type": "declarative",
@@ -476,7 +492,7 @@
         "should",
         "could"
       ],
-      "feedback_correct": "'Must' is used for deduction (a conclusion you reach from the evidence in front of you). The dark house, no lights, and no car all point strongly to one conclusion \u2014 'must' reflects that confidence in the reasoning.",
+      "feedback_correct": "'Must' is used for deduction (a conclusion you reach from the evidence in front of you). The dark house, no lights, and no car all point strongly to one conclusion — 'must' reflects that confidence in the reasoning.",
       "feedback_wrong": "When you have clear visual evidence and reason to a confident conclusion, 'must' is the right choice. 'Might' and 'could' are used for open speculation (guessing without much evidence), which is weaker than the situation warrants. 'Should' expresses expectation rather than deduction from evidence."
     },
     {
@@ -488,7 +504,7 @@
         "must have/might have",
         "should have/must have"
       ],
-      "context": "A colleague didn't come to the meeting. You have no idea why \u2014 she gave no warning.",
+      "context": "A colleague didn't come to the meeting. You have no idea why — she gave no warning.",
       "before": "She",
       "after": "forgotten about it.",
       "slot_after_modal": "",
@@ -498,7 +514,7 @@
           "palette_key": "must have",
           "ok": false,
           "gloss": "Claims certainty you do not have",
-          "note": "Without clear evidence, 'must have' overclaims. You're guessing \u2014 not reasoning from facts. In speculation, 'might have' or 'could have' are more honest choices."
+          "note": "Without clear evidence, 'must have' overclaims. You're guessing — not reasoning from facts. In speculation, 'might have' or 'could have' are more honest choices."
         },
         {
           "word": "might have",
@@ -510,23 +526,32 @@
         {
           "word": "could have",
           "palette_key": "could have",
-          "ok": true,
+          "ok": false,
           "gloss": "Hypothetical past possibility",
-          "note": "Very close to 'might have'. Both function well here."
+          "note": "'Could have forgotten' is possible, but 'could have' slightly emphasises unrealised potential. 'Might have' is the more natural choice for open past speculation.",
+          "context_error": true
         },
         {
           "word": "may have",
           "palette_key": "may have",
-          "ok": true,
+          "ok": false,
           "gloss": "Formal past possibility",
-          "note": "The formal equivalent of 'might have' \u2014 commonly found in professional writing and news reports."
+          "note": "'May have' is the formal equivalent of 'might have' — correct but more suited to written or professional English. In natural speech, 'might have' is the better fit.",
+          "context_error": true
         },
         {
           "word": "should have",
           "palette_key": "ERROR",
           "ok": false,
           "gloss": "Illogical meaning",
-          "note": "Grammatically correct, but logically wrong. 'Should have forgotten' implies she was supposed to forget \u2014 which makes no sense here."
+          "note": "Grammatically correct, but logically wrong. 'Should have forgotten' implies she was supposed to forget — which makes no sense here."
+        },
+        {
+          "word": "would have",
+          "palette_key": "would have",
+          "ok": false,
+          "gloss": "Conditional — not speculation",
+          "note": "'Would have forgotten' belongs in a conditional clause (e.g. 'If she'd been stressed, she would have forgotten'). It implies a hypothetical cause, which isn't what we're expressing here."
         }
       ],
       "sentence_type": "declarative",
@@ -535,8 +560,8 @@
         "may have",
         "would have"
       ],
-      "feedback_correct": "'Might have' is the best choice for past speculation (guessing about what happened) when you have no evidence to go on. The context says you have no idea why she didn't come \u2014 so you're simply floating a possibility, not reasoning from facts.",
-      "feedback_wrong": "Without any evidence to reason from, 'must have' would overclaim \u2014 it implies you're confident based on clues you don't have. 'Would have' refers to a hypothetical result in a conditional (an 'if\u2026' sentence), not speculation. 'Might have' honestly signals that you're guessing."
+      "feedback_correct": "'Might have' is the best choice for past speculation (guessing about what happened) when you have no evidence to go on. The context says you have no idea why she didn't come — so you're simply floating a possibility, not reasoning from facts.",
+      "feedback_wrong": "Without any evidence to reason from, 'must have' would overclaim — it implies you're confident based on clues you don't have. 'Would have' refers to a hypothetical result in a conditional (an 'if…' sentence), not speculation. 'Might have' honestly signals that you're guessing."
     },
     {
       "id": "adv-001",
@@ -562,30 +587,46 @@
         {
           "word": "oughtn't to",
           "palette_key": "oughtn't to",
-          "ok": true,
+          "ok": false,
           "gloss": "Formal advice",
-          "note": "Slightly old-fashioned and more formal, but still grammatically correct."
+          "note": "Grammatically correct and means the same as 'shouldn't', but sounds old-fashioned and overly formal for friendly advice to a friend.",
+          "context_error": true
         },
         {
-          "word": "\u2019d better not",
+          "word": "’d better not",
           "palette_key": "'d better not",
-          "ok": true,
+          "ok": false,
           "gloss": "Warning tone",
-          "note": "Much stronger \u2014 implies guaranteed negative consequences if the advice is ignored."
+          "note": "Much stronger — implies guaranteed negative consequences if the advice is ignored."
         },
         {
           "word": "mustn't",
           "palette_key": "mustn't",
-          "ok": true,
+          "ok": false,
           "gloss": "Strong prohibition",
-          "note": "Very forceful \u2014 closer to a strict rule than casual advice. Use when the recommendation is urgent."
+          "note": "Very forceful — closer to a strict rule or prohibition than everyday advice. Appropriate only if the urgency genuinely demands it.",
+          "context_error": true
         },
         {
           "word": "don't have to",
           "palette_key": "ERROR",
           "ok": false,
           "gloss": "Incorrect meaning",
-          "note": "'Don't have to' signals no obligation \u2014 the opposite of advice against something. A very common learner error."
+          "note": "'Don't have to' signals no obligation — the opposite of advice against something. A very common learner error."
+        },
+        {
+          "word": "needn't",
+          "palette_key": "needn't",
+          "ok": false,
+          "gloss": "No necessity — opposite meaning",
+          "note": "'Needn't drink coffee after 3' means there's no rule saying you have to — it doesn't advise against it. The meaning is the opposite of what's needed here."
+        },
+        {
+          "word": "wouldn't",
+          "palette_key": "wouldn't",
+          "ok": false,
+          "gloss": "Hypothetical — not advice",
+          "note": "'Wouldn't drink coffee' sounds like a statement about your own habits in a hypothetical situation, not direct advice to your friend."
         }
       ],
       "sentence_type": "declarative",
@@ -594,8 +635,8 @@
         "needn't",
         "wouldn't"
       ],
-      "feedback_correct": "'Shouldn't' is the standard way to advise someone against doing something \u2014 it signals that the action is inadvisable. Here it tells your friend that drinking coffee late in the day is the likely cause of their sleep problem.",
-      "feedback_wrong": "Both 'don't have to' and 'needn't' signal absence of obligation (meaning there is no rule or requirement \u2014 you can do it, but you don't have to). They would tell your friend that coffee is optional, not that it's a bad idea. 'Shouldn't' correctly expresses advice against an action."
+      "feedback_correct": "'Shouldn't' is the standard way to advise someone against doing something — it signals that the action is inadvisable. Here it tells your friend that drinking coffee late in the day is the likely cause of their sleep problem.",
+      "feedback_wrong": "Both 'don't have to' and 'needn't' signal absence of obligation (meaning there is no rule or requirement — you can do it, but you don't have to). They would tell your friend that coffee is optional, not that it's a bad idea. 'Shouldn't' correctly expresses advice against an action."
     },
     {
       "id": "crit-001",
@@ -621,30 +662,33 @@
         {
           "word": "could have",
           "palette_key": "could have",
-          "ok": true,
+          "ok": false,
           "gloss": "Missed opportunity",
-          "note": "Softer than 'should have'. It highlights the overlooked possibility rather than the failure itself."
+          "note": "'Could have told me' highlights a missed opportunity rather than expressing clear criticism. It's softer than 'should have' — the speaker sounds less sure that the student had an obligation to tell them.",
+          "context_error": true
         },
         {
           "word": "might have",
           "palette_key": "might have",
-          "ok": true,
+          "ok": false,
           "gloss": "Very soft reproach",
-          "note": "The gentlest option \u2014 phrasing the criticism almost as a subtle hint rather than a direct complaint."
+          "note": "The gentlest option — phrasing the criticism almost as a subtle hint. For this context, 'should have' is the more direct and natural choice.",
+          "context_error": true
         },
         {
           "word": "ought to have",
           "palette_key": "ought to have",
-          "ok": true,
+          "ok": false,
           "gloss": "Formal criticism",
-          "note": "Virtually identical in meaning to 'should have', simply more elevated in register."
+          "note": "Means the same as 'should have' but more formal. Correct, but not the most natural choice in everyday spoken criticism.",
+          "context_error": true
         },
         {
           "word": "must have",
           "palette_key": "must have",
           "ok": false,
           "gloss": "Incorrect meaning",
-          "note": "'Must have told me' shifts the function entirely \u2014 it becomes a deduction ('I'm certain you told me'), stripping away the criticism."
+          "note": "'Must have told me' shifts the function entirely — it becomes a deduction ('I'm certain you told me'), stripping away the criticism."
         }
       ],
       "sentence_type": "declarative",
@@ -653,7 +697,7 @@
         "might have",
         "ought to have"
       ],
-      "feedback_correct": "'Should have' is the standard structure for mild criticism of a past action \u2014 it points out what someone failed to do but ought to have done. It's the most direct and common way to express this kind of regret or reproach in English.",
+      "feedback_correct": "'Should have' is the standard structure for mild criticism of a past action — it points out what someone failed to do but ought to have done. It's the most direct and common way to express this kind of regret or reproach in English.",
       "feedback_wrong": "While 'could have' and 'might have' are possible (and softer in tone), they emphasise missed opportunity rather than a clear expectation that was not met. 'Ought to have' is correct but more formal. 'Should have' is the most natural and direct choice for everyday criticism of a past action."
     },
     {
@@ -680,23 +724,26 @@
         {
           "word": "Could",
           "palette_key": "could (req)",
-          "ok": true,
+          "ok": false,
           "gloss": "Polite and neutral",
-          "note": "The safe all-purpose choice. Slightly more tentative than 'can' \u2014 it softens the request without sounding stiff."
+          "note": "More polite and formal than 'Can'. Perfectly fine between colleagues, but 'Can' is more natural in a relaxed open-plan office.",
+          "context_error": true
         },
         {
           "word": "Would",
           "palette_key": "would (req)",
-          "ok": true,
+          "ok": false,
           "gloss": "Formal and considerate",
-          "note": "More formal than 'could'. Signals real respect for the other person's time or effort."
+          "note": "More formal and deferential — better suited to emails or requests to people you don't know well. Slightly stiff for a casual spoken request to a colleague.",
+          "context_error": true
         },
         {
           "word": "Will",
           "palette_key": "will (req)",
-          "ok": true,
-          "gloss": "Direct \u2014 slightly impatient",
-          "note": "Common in informal speech, but can sound demanding in writing or to someone you don't know well."
+          "ok": false,
+          "gloss": "Direct — slightly impatient",
+          "note": "'Will you' can sound slightly impatient or demanding, especially in a request that needs to be tactful.",
+          "context_error": true
         },
         {
           "word": "Shall",
@@ -708,12 +755,12 @@
       ],
       "sentence_type": "question",
       "distractors": [
-        "Could you",
-        "Would you",
-        "Will you"
+        "Could",
+        "Would",
+        "Will"
       ],
       "feedback_correct": "'Can you' is perfectly natural for an informal request between colleagues. Despite what some older grammar books say, 'Can you?' is now fully standard in spoken British English for everyday requests.",
-      "feedback_wrong": "All four options are possible for requests, but they differ in politeness and formality. 'Could you' and 'Would you' are more formal \u2014 better suited to emails or requests to people you don't know well. 'Will you' can sound slightly impatient. In a relaxed open-plan office among colleagues, 'Can you' is the most natural choice."
+      "feedback_wrong": "All four options are possible for requests, but they differ in politeness and formality. 'Could you' and 'Would you' are more formal — better suited to emails or requests to people you don't know well. 'Will you' can sound slightly impatient. In a relaxed open-plan office among colleagues, 'Can you' is the most natural choice."
     },
     {
       "id": "req-002",
@@ -739,30 +786,33 @@
         {
           "word": "Would you",
           "palette_key": "would (req)",
-          "ok": true,
+          "ok": false,
           "gloss": "Formal and respectful",
-          "note": "Clear and professional. Very suitable for written communication with someone senior."
+          "note": "Clear and professional for a formal email, but still a direct question. In a first contact with a senior colleague you've never met, a more indirect structure signals greater deference.",
+          "context_error": true
         },
         {
           "word": "Could you",
           "palette_key": "could (req)",
-          "ok": true,
+          "ok": false,
           "gloss": "Polite, slightly less formal",
-          "note": "Appropriate here, though marginally less deferential than 'Would you' for a first formal contact."
+          "note": "Polite and appropriate for formal email, but marginally less deferential than 'Would you', and less indirect than 'I was wondering if you might'.",
+          "context_error": true
         },
         {
           "word": "Can you",
           "palette_key": "can",
-          "ok": true,
+          "ok": false,
           "gloss": "Too informal for this context",
-          "note": "Grammatically fine, but register mismatch \u2014 'Can you' reads as casual in a formal email to someone you don't know."
+          "note": "Register mismatch — 'Can you' reads as casual in a formal email to a senior colleague you haven't met. It's grammatically fine but doesn't match the required level of formality.",
+          "context_error": true
         },
         {
           "word": "Will you",
           "palette_key": "will (req)",
           "ok": false,
           "gloss": "Sounds demanding here",
-          "note": "'Will you' in a formal email can come across as presumptuous \u2014 it implies the other person has already agreed. Avoid in written requests to seniors.",
+          "note": "'Will you' in a formal email can come across as presumptuous — it implies the other person has already agreed. Avoid in written requests to seniors.",
           "context_error": true
         }
       ],
@@ -772,7 +822,7 @@
         "Could you",
         "Can you"
       ],
-      "feedback_correct": "'I was wondering if you might' is the most considerate structure for a formal written request to someone senior you haven't met. The double distancing \u2014 'was wondering' (past tense) and 'might' (tentative possibility) \u2014 makes the request feel respectful rather than presumptuous.",
+      "feedback_correct": "'I was wondering if you might' is the most considerate structure for a formal written request to someone senior you haven't met. The double distancing — 'was wondering' (past tense) and 'might' (tentative possibility) — makes the request feel respectful rather than presumptuous.",
       "feedback_wrong": "'Would you' and 'Could you' are appropriately formal, but still direct. In a first email to a senior colleague you've never met, a more indirect structure signals greater respect. 'Can you' is too casual for this register (the level of formality required). The indirect 'I was wondering if you might' best suits the context."
     },
     {
@@ -799,16 +849,18 @@
         {
           "word": "Can",
           "palette_key": "can",
-          "ok": true,
+          "ok": false,
           "gloss": "Informal offer",
-          "note": "Friendly and common. Slightly less idiomatic than 'shall' for an offer, but perfectly natural."
+          "note": "Friendly and natural, but 'Can I make tea?' asks whether you are able to, not whether you should. 'Shall I' is the more idiomatic British English form for offers.",
+          "context_error": true
         },
         {
           "word": "Could",
           "palette_key": "could (req)",
-          "ok": true,
+          "ok": false,
           "gloss": "Tentative offer",
-          "note": "Slightly softer \u2014 leaves the guest more room to decline without awkwardness."
+          "note": "Slightly tentative — it sounds more like asking permission than making a warm offer. 'Shall I' is the more natural and direct offer structure.",
+          "context_error": true
         },
         {
           "word": "Would",
@@ -822,8 +874,15 @@
           "word": "Must",
           "palette_key": "ERROR",
           "ok": false,
-          "gloss": "Obligation \u2014 not an offer",
+          "gloss": "Obligation — not an offer",
           "note": "'Must I make you tea?' implies reluctant duty. It would sound very strange and slightly hostile as an offer."
+        },
+        {
+          "word": "Will",
+          "palette_key": "will",
+          "ok": false,
+          "gloss": "Sounds like a question about the future, not an offer",
+          "note": "'Will I make you tea?' sounds like a genuine question about whether you will do so in the future — not a polite offer. 'Shall I' is the correct offer structure in British English."
         }
       ],
       "sentence_type": "question",
@@ -860,31 +919,35 @@
         {
           "word": "Why don't we",
           "palette_key": "could (req)",
-          "ok": true,
+          "ok": false,
           "gloss": "Casual, friendly suggestion",
-          "note": "Extremely common in spoken English. The question form softens what is actually a proposal.",
-          "question": true
+          "note": "Very natural in spoken English, but slightly more casual and less inclusive-sounding than 'Shall we'. Both work — 'Shall we' is the more idiomatic joint suggestion.",
+          "question": true,
+          "context_error": true
         },
         {
           "word": "We could",
           "palette_key": "could",
-          "ok": true,
+          "ok": false,
           "gloss": "Tentative proposal",
-          "note": "Frames the idea as one possibility among others \u2014 gives everyone room to suggest alternatives."
+          "note": "Presents the idea as one possibility among others, giving everyone room to suggest alternatives. Less decisive than 'Shall we' for a joint suggestion.",
+          "context_error": true
         },
         {
           "word": "We should",
           "palette_key": "should",
-          "ok": true,
+          "ok": false,
           "gloss": "Mild recommendation",
-          "note": "Slightly stronger than 'could' \u2014 the speaker genuinely thinks this is the best option."
+          "note": "A mild recommendation — the speaker thinks this is the best option. Slightly more prescriptive than 'Shall we', which invites agreement rather than asserting the right choice.",
+          "context_error": true
         },
         {
           "word": "We must",
           "palette_key": "must",
-          "ok": true,
+          "ok": false,
           "gloss": "Enthusiastic suggestion",
-          "note": "Only works if you're genuinely excited about the idea. Otherwise it sounds pushy."
+          "note": "Only natural if the speaker is genuinely enthusiastic. Otherwise sounds pushy for a casual lunch decision.",
+          "context_error": true
         }
       ],
       "sentence_type": "question",
@@ -893,7 +956,7 @@
         "We should",
         "We could"
       ],
-      "feedback_correct": "'Shall we' is a natural, inclusive suggestion in British English \u2014 it invites agreement from the other person and works perfectly for a joint decision about where to eat. It is question-form, so it needs a question mark.",
+      "feedback_correct": "'Shall we' is a natural, inclusive suggestion in British English — it invites agreement from the other person and works perfectly for a joint decision about where to eat. It is question-form, so it needs a question mark.",
       "feedback_wrong": "'Why don't we' is also natural but slightly more casual. 'We should' is a mild recommendation rather than an open suggestion. 'We could' frames it as one option among many. 'Shall we' is the most idiomatic inclusive suggestion in British English for a joint decision."
     },
     {
@@ -915,35 +978,38 @@
           "palette_key": "can't",
           "ok": true,
           "gloss": "Polite inability",
-          "note": "The most socially safe refusal. Blurs the line between 'unable' and 'unwilling' \u2014 which is often intentional."
+          "note": "The most socially safe refusal. Blurs the line between 'unable' and 'unwilling' — which is often intentional."
         },
         {
           "word": "won't",
           "palette_key": "won't",
-          "ok": true,
+          "ok": false,
           "gloss": "Direct refusal of will",
-          "note": "Honest, but blunt. Signals a decision, not an inability. Use carefully \u2014 it can sound confrontational."
+          "note": "Honest but blunt — 'won't' signals a decision rather than an inability. It can sound confrontational. 'Can't' blurs the line more politely.",
+          "context_error": true
         },
         {
           "word": "couldn't",
           "palette_key": "could",
-          "ok": true,
+          "ok": false,
           "gloss": "Soft, tentative refusal",
-          "note": "Slightly more hesitant than 'can't' \u2014 leaves a small opening, as if circumstances might change."
+          "note": "Slightly more tentative than 'can't' — the past form leaves a small opening, as if circumstances might change. 'Can't' is more decisive.",
+          "context_error": true
         },
         {
           "word": "wouldn't be able to",
           "palette_key": "wouldn't",
-          "ok": true,
+          "ok": false,
           "gloss": "Formal and distanced",
-          "note": "The conditional phrasing adds distance \u2014 it sounds considered and formal rather than reactive."
+          "note": "The conditional phrasing adds distance and sounds more considered and formal. Natural enough, but longer and slightly more detached than 'can't'.",
+          "context_error": true
         },
         {
           "word": "mustn't",
           "palette_key": "ERROR",
           "ok": false,
           "gloss": "Wrong meaning entirely",
-          "note": "'I mustn't do it' means 'I'm not allowed to' \u2014 implying a rule is stopping you, not your own choice or schedule. Sounds very unusual here."
+          "note": "'I mustn't do it' means 'I'm not allowed to' — implying a rule is stopping you, not your own choice or schedule. Sounds very unusual here."
         }
       ],
       "sentence_type": "declarative",
@@ -952,8 +1018,8 @@
         "couldn't",
         "wouldn't be able to"
       ],
-      "feedback_correct": "'Can't' is the safest and most natural refusal \u2014 it blurs the line between inability and unwillingness, which makes it polite and face-saving. Saying 'I can't do it' is much softer than 'I won't do it', even if the real reason is a choice rather than an inability.",
-      "feedback_wrong": "'Won't' is honest but blunt \u2014 it signals a decision, which can sound confrontational. 'Couldn't' is slightly tentative, as if circumstances might change. 'Wouldn't be able to' is more formal and distanced. 'Can't' is the most natural and socially smooth refusal in everyday spoken English."
+      "feedback_correct": "'Can't' is the safest and most natural refusal — it blurs the line between inability and unwillingness, which makes it polite and face-saving. Saying 'I can't do it' is much softer than 'I won't do it', even if the real reason is a choice rather than an inability.",
+      "feedback_wrong": "'Won't' is honest but blunt — it signals a decision, which can sound confrontational. 'Couldn't' is slightly tentative, as if circumstances might change. 'Wouldn't be able to' is more formal and distanced. 'Can't' is the most natural and socially smooth refusal in everyday spoken English."
     },
     {
       "id": "perm-001",
@@ -979,23 +1045,26 @@
         {
           "word": "Could",
           "palette_key": "could (req)",
-          "ok": true,
+          "ok": false,
           "gloss": "Polite permission request",
-          "note": "Slightly more tentative and respectful than 'Can I'. A safe choice in any context."
+          "note": "Polite and neutral — a very safe choice. Slightly more tentative and respectful than 'Can I'. Correct, but 'Can I' is more natural for an everyday informal situation.",
+          "context_error": true
         },
         {
           "word": "May",
           "palette_key": "may",
-          "ok": true,
+          "ok": false,
           "gloss": "Formal permission request",
-          "note": "The most traditionally correct form for asking permission. More formal than 'can' or 'could' \u2014 very polite."
+          "note": "The most formally correct option for asking permission — but it sounds overly deferential in an everyday situation like a library.",
+          "context_error": true
         },
         {
           "word": "Might",
           "palette_key": "might",
-          "ok": true,
-          "gloss": "Very tentative \u2014 almost hesitant",
-          "note": "'Might I?' is very formal and somewhat old-fashioned. Still used, but can sound overly deferential in modern speech."
+          "ok": false,
+          "gloss": "Very tentative — almost hesitant",
+          "note": "Very formal and somewhat old-fashioned. Still used, but can come across as excessively deferential in modern everyday speech.",
+          "context_error": true
         },
         {
           "word": "Shall",
@@ -1011,8 +1080,8 @@
         "May",
         "Might"
       ],
-      "feedback_correct": "'Can I' is the most common way to ask for permission in everyday spoken English. Prescriptive grammarians once objected that 'can' was about ability, not permission \u2014 but 'Can I?' is now fully standard and natural in both speech and informal writing.",
-      "feedback_wrong": "All four options ask for permission, but they differ in formality (the level of politeness). 'May I' is the most formal \u2014 very polite, used in professional or public settings. 'Could I' is polite and neutral. 'Might I' is old-fashioned and very deferential. 'Can I' is the most natural choice in an everyday situation like a library."
+      "feedback_correct": "'Can I' is the most common way to ask for permission in everyday spoken English. Prescriptive grammarians once objected that 'can' was about ability, not permission — but 'Can I?' is now fully standard and natural in both speech and informal writing.",
+      "feedback_wrong": "All four options ask for permission, but they differ in formality (the level of politeness). 'May I' is the most formal — very polite, used in professional or public settings. 'Could I' is polite and neutral. 'Might I' is old-fashioned and very deferential. 'Can I' is the most natural choice in an everyday situation like a library."
     },
     {
       "id": "ded-001",
@@ -1033,35 +1102,37 @@
           "palette_key": "must",
           "ok": true,
           "gloss": "Logical deduction from evidence",
-          "note": "The music and the light are evidence. 'Must' signals that you are reasoning from what you can see \u2014 it's not a guess, it's a conclusion."
+          "note": "The music and the light are evidence. 'Must' signals that you are reasoning from what you can see — it's not a guess, it's a conclusion."
         },
         {
           "word": "can't",
           "palette_key": "can't",
-          "ok": true,
+          "ok": false,
           "gloss": "Negative deduction",
-          "note": "If you said 'Someone can't be in' you would be reasoning to the opposite conclusion \u2014 perhaps because the car is gone and it's very quiet."
+          "note": "'Can't be in' is a negative deduction — the opposite meaning. You'd use it if the evidence (silence, darkness, no car) pointed to nobody being home."
         },
         {
           "word": "might",
           "palette_key": "might",
-          "ok": true,
-          "gloss": "Open possibility \u2014 not a deduction",
-          "note": "'Might' doesn't use the evidence \u2014 it just flags a possibility. Weaker and less precise than 'must' when you have clear evidence."
+          "ok": false,
+          "gloss": "Open possibility — not a deduction",
+          "note": "'Might' doesn't make full use of the evidence — it treats presence as a mere possibility rather than a logical conclusion from what you can see and hear.",
+          "context_error": true
         },
         {
           "word": "could",
           "palette_key": "could",
-          "ok": true,
+          "ok": false,
           "gloss": "Weaker possibility",
-          "note": "Even more tentative than 'might'. Fine if you're uncertain, but misses the strength of the evidence in front of you."
+          "note": "Even more tentative than 'might'. Appropriate if you had no evidence, but the music and light are clear clues that justify a stronger conclusion.",
+          "context_error": true
         },
         {
           "word": "should",
           "palette_key": "should",
           "ok": false,
           "gloss": "Wrong function here",
-          "note": "'Should be in' means you expect them to be in \u2014 perhaps because they promised to stay home. It's about expectation, not deduction from evidence."
+          "note": "'Should be in' means you expect them to be in — perhaps because they promised to stay home. It's about expectation, not deduction from evidence."
         }
       ],
       "sentence_type": "declarative",
@@ -1070,8 +1141,8 @@
         "should",
         "could"
       ],
-      "feedback_correct": "'Must' is used for deduction (a conclusion you reach from the evidence in front of you). Music playing and a light on are strong clues \u2014 you're not guessing, you're reasoning. 'Must' signals that confidence in the conclusion.",
-      "feedback_wrong": "'Might' and 'could' are used for speculation (guessing when you have little or no evidence) \u2014 they're too weak when the evidence is clear. 'Should' expresses expectation, not deduction from observed facts. When the evidence points strongly to a conclusion, 'must' is the right choice."
+      "feedback_correct": "'Must' is used for deduction (a conclusion you reach from the evidence in front of you). Music playing and a light on are strong clues — you're not guessing, you're reasoning. 'Must' signals that confidence in the conclusion.",
+      "feedback_wrong": "'Might' and 'could' are used for speculation (guessing when you have little or no evidence) — they're too weak when the evidence is clear. 'Should' expresses expectation, not deduction from observed facts. When the evidence points strongly to a conclusion, 'must' is the right choice."
     },
     {
       "id": "ded-002",
@@ -1092,35 +1163,44 @@
           "palette_key": "should",
           "ok": true,
           "gloss": "Confident expectation based on reasoning",
-          "note": "The timing is the evidence. 'Should' here means 'I expect it to, based on what I know' \u2014 a softer deduction than 'must'."
+          "note": "The timing is the evidence. 'Should' here means 'I expect it to, based on what I know' — a softer deduction than 'must'."
         },
         {
           "word": "must",
           "palette_key": "must",
-          "ok": true,
+          "ok": false,
           "gloss": "Strong deduction",
-          "note": "Stronger than 'should' \u2014 you're very confident based on the evidence. Both work, but 'must' leaves less room for doubt."
+          "note": "'Must arrive soon' implies near-certainty, but a pizza delivery can always be delayed. 'Should' is the better fit when the evidence is strong but not absolute.",
+          "context_error": true
         },
         {
           "word": "might",
           "palette_key": "might",
-          "ok": true,
-          "gloss": "Weaker \u2014 ignores the evidence",
-          "note": "'Might' is fine but doesn't use the timing information. It treats arrival as a mere possibility rather than a near-certain conclusion."
+          "ok": false,
+          "gloss": "Weaker — ignores the evidence",
+          "note": "'Might' ignores the timing evidence — it treats arrival as a bare possibility rather than a confident expectation. The delivery data justifies something stronger.",
+          "context_error": true
         },
         {
           "word": "can't",
           "palette_key": "can't",
           "ok": false,
           "gloss": "Contradicts the evidence",
-          "note": "'It can't arrive soon' would mean the evidence points the other way \u2014 perhaps it only left two minutes ago. Here the evidence says the opposite."
+          "note": "'It can't arrive soon' would mean the evidence points the other way — perhaps it only left two minutes ago. Here the evidence says the opposite."
         },
         {
           "word": "mustn't",
           "palette_key": "mustn't",
           "ok": false,
-          "gloss": "Prohibition \u2014 not deduction",
-          "note": "'Mustn't arrive' would mean you're forbidding the pizza from coming \u2014 which makes no sense. 'Mustn't' is never used for deduction."
+          "gloss": "Prohibition — not deduction",
+          "note": "'Mustn't arrive' would mean you're forbidding the pizza from coming — which makes no sense. 'Mustn't' is never used for deduction."
+        },
+        {
+          "word": "could",
+          "palette_key": "could",
+          "ok": false,
+          "gloss": "Too tentative for this evidence",
+          "note": "'Could arrive soon' is even more uncertain than 'might' — it barely acknowledges the timing information. 'Should' makes better use of the evidence available."
         }
       ],
       "sentence_type": "declarative",
@@ -1129,8 +1209,8 @@
         "might",
         "could"
       ],
-      "feedback_correct": "'Should' here expresses a confident expectation based on reasoning \u2014 you know when the pizza left and how long delivery takes, so arrival very soon is the logical conclusion. 'Should' is slightly softer than 'must' and works well when the evidence is strong but not absolutely certain.",
-      "feedback_wrong": "'Must' would be too strong here \u2014 it implies near-certainty, but a pizza delivery could be delayed. 'Might' and 'could' introduce too much doubt when the timing evidence is fairly clear. 'Should' strikes the right balance between confidence and openness to the unexpected."
+      "feedback_correct": "'Should' here expresses a confident expectation based on reasoning — you know when the pizza left and how long delivery takes, so arrival very soon is the logical conclusion. 'Should' is slightly softer than 'must' and works well when the evidence is strong but not absolutely certain.",
+      "feedback_wrong": "'Must' would be too strong here — it implies near-certainty, but a pizza delivery could be delayed. 'Might' and 'could' introduce too much doubt when the timing evidence is fairly clear. 'Should' strikes the right balance between confidence and openness to the unexpected."
     },
     {
       "id": "ded-003",
@@ -1151,35 +1231,37 @@
           "palette_key": "must have",
           "ok": true,
           "gloss": "Past deduction from evidence",
-          "note": "The coat and keys are physical evidence. 'Must have' signals a confident past conclusion \u2014 you're not guessing, you're reasoning."
+          "note": "The coat and keys are physical evidence. 'Must have' signals a confident past conclusion — you're not guessing, you're reasoning."
         },
         {
           "word": "might have",
           "palette_key": "might have",
-          "ok": true,
-          "gloss": "Past possibility \u2014 weaker than the evidence warrants",
-          "note": "Grammatically fine, but with this much evidence 'might have' undersells the conclusion. Use it when evidence is thin or ambiguous."
+          "ok": false,
+          "gloss": "Past possibility — weaker than the evidence warrants",
+          "note": "Too weak for this evidence. 'Might have' is used when you're genuinely guessing without clues — but the coat and keys are physical proof. 'Must have' reflects the confidence the evidence warrants.",
+          "context_error": true
         },
         {
           "word": "could have",
           "palette_key": "could have",
-          "ok": true,
-          "gloss": "Hypothetical past \u2014 even more tentative",
-          "note": "The weakest of the three. Appropriate when you're genuinely unsure, less so when the evidence is as clear as this."
+          "ok": false,
+          "gloss": "Hypothetical past — even more tentative",
+          "note": "Even more tentative than 'might have'. Appropriate when evidence is thin — but here you have clear physical proof. 'Must have' is the logically stronger conclusion.",
+          "context_error": true
         },
         {
           "word": "can't have",
           "palette_key": "can't have",
           "ok": false,
-          "gloss": "Negative deduction \u2014 contradicts the evidence",
+          "gloss": "Negative deduction — contradicts the evidence",
           "note": "'Can't have come home' would mean the evidence points the other way. Here it directly contradicts what you can see."
         },
         {
           "word": "should have",
           "palette_key": "should have",
           "ok": false,
-          "gloss": "Criticism \u2014 completely different meaning",
-          "note": "'Should have come home' is a criticism \u2014 implying they were supposed to but perhaps didn't. It has nothing to do with deduction from evidence."
+          "gloss": "Criticism — completely different meaning",
+          "note": "'Should have come home' is a criticism — implying they were supposed to but perhaps didn't. It has nothing to do with deduction from evidence."
         }
       ],
       "sentence_type": "declarative",
@@ -1188,8 +1270,8 @@
         "could have",
         "should have"
       ],
-      "feedback_correct": "'Must have' expresses a confident past deduction (a conclusion you reach by reasoning from evidence you can see). The coat and keys on the hook are physical proof \u2014 you're not guessing, you're concluding. 'Must have' reflects that confidence.",
-      "feedback_wrong": "'Might have' and 'could have' signal open speculation (guessing without much evidence) \u2014 too weak when the physical evidence is right in front of you. 'Should have' expresses past criticism or unfulfilled expectation, which is a completely different meaning. 'Must have' is the right choice when evidence points strongly to a past conclusion."
+      "feedback_correct": "'Must have' expresses a confident past deduction (a conclusion you reach by reasoning from evidence you can see). The coat and keys on the hook are physical proof — you're not guessing, you're concluding. 'Must have' reflects that confidence.",
+      "feedback_wrong": "'Might have' and 'could have' signal open speculation (guessing without much evidence) — too weak when the physical evidence is right in front of you. 'Should have' expresses past criticism or unfulfilled expectation, which is a completely different meaning. 'Must have' is the right choice when evidence points strongly to a past conclusion."
     },
     {
       "id": "spec-003",
@@ -1209,35 +1291,37 @@
           "word": "might",
           "palette_key": "might",
           "ok": true,
-          "gloss": "Open speculation \u2014 no evidence",
-          "note": "You're not reasoning from clues \u2014 you're just floating a possibility. 'Might' is the natural choice when you genuinely don't know."
+          "gloss": "Open speculation — no evidence",
+          "note": "You're not reasoning from clues — you're just floating a possibility. 'Might' is the natural choice when you genuinely don't know."
         },
         {
           "word": "could",
           "palette_key": "could",
-          "ok": true,
+          "ok": false,
           "gloss": "Alternative possibility",
-          "note": "Very close to 'might' here. 'Could' sometimes implies one of several possibilities \u2014 'she could be busy, or she could have lost her phone.'"
+          "note": "Very close to 'might' in meaning. 'Could' sometimes implies one option among several ('she could be busy, or she could have lost her phone'). 'Might' is the more natural choice for simple, open speculation.",
+          "context_error": true
         },
         {
           "word": "may",
           "palette_key": "may",
-          "ok": true,
+          "ok": false,
           "gloss": "Slightly more formal speculation",
-          "note": "Essentially the same meaning as 'might' but a touch more formal in tone."
+          "note": "The formal equivalent of 'might' — essentially the same meaning but a touch more formal. Correct, but 'might' is the more natural fit in casual speech.",
+          "context_error": true
         },
         {
           "word": "must",
           "palette_key": "must",
           "ok": false,
-          "gloss": "Too strong \u2014 implies evidence you don't have",
-          "note": "'Must be busy' claims a level of certainty that isn't justified. You'd use 'must' if you had clear evidence \u2014 not when you're guessing."
+          "gloss": "Too strong — implies evidence you don't have",
+          "note": "'Must be busy' claims a level of certainty that isn't justified. You'd use 'must' if you had clear evidence — not when you're guessing."
         },
         {
           "word": "will",
           "palette_key": "will",
           "ok": false,
-          "gloss": "Assertion \u2014 not speculation",
+          "gloss": "Assertion — not speculation",
           "note": "'She will be busy' states it as a fact. That's too confident when you genuinely have no idea why she hasn't replied."
         }
       ],
@@ -1247,8 +1331,8 @@
         "could",
         "may"
       ],
-      "feedback_correct": "'Might' is the best choice for open speculation (guessing when you have no evidence at all). The context says you have no idea why your friend hasn't replied \u2014 so you're simply considering a possibility, not reasoning from facts. 'Might' honestly reflects that uncertainty.",
-      "feedback_wrong": "'Must' would imply you're reasoning from evidence to a confident conclusion \u2014 but the context says you have no idea, so 'must' overclaims your certainty. 'Could' and 'may' are also possible but 'might' is the most natural choice when genuinely guessing with no supporting evidence."
+      "feedback_correct": "'Might' is the best choice for open speculation (guessing when you have no evidence at all). The context says you have no idea why your friend hasn't replied — so you're simply considering a possibility, not reasoning from facts. 'Might' honestly reflects that uncertainty.",
+      "feedback_wrong": "'Must' would imply you're reasoning from evidence to a confident conclusion — but the context says you have no idea, so 'must' overclaims your certainty. 'Could' and 'may' are also possible but 'might' is the most natural choice when genuinely guessing with no supporting evidence."
     },
     {
       "id": "spec-004",
@@ -1274,30 +1358,32 @@
         {
           "word": "could have",
           "palette_key": "could have",
-          "ok": true,
+          "ok": false,
           "gloss": "One of several possibilities",
-          "note": "Similar to 'might have'. 'Could have' sometimes carries a slightly more exploratory feel \u2014 one option among others."
+          "note": "Close to 'might have' in meaning. 'Could have' sometimes carries a slightly more exploratory feel — one option among others. 'Might have' is the more direct and natural choice for open past speculation.",
+          "context_error": true
         },
         {
           "word": "may have",
           "palette_key": "may have",
-          "ok": true,
+          "ok": false,
           "gloss": "Formal past speculation",
-          "note": "The formal equivalent of 'might have'. Common in written English and professional speech."
+          "note": "The formal equivalent of 'might have'. Correct, but better suited to written or professional English. 'Might have' is more natural in everyday spoken speculation.",
+          "context_error": true
         },
         {
           "word": "must have",
           "palette_key": "must have",
           "ok": false,
           "gloss": "Claims evidence you don't have",
-          "note": "'Must have had an appointment' implies you're reasoning from evidence. But the context says you have no idea \u2014 so 'must have' overclaims your certainty."
+          "note": "'Must have had an appointment' implies you're reasoning from evidence. But the context says you have no idea — so 'must have' overclaims your certainty."
         },
         {
           "word": "should have",
           "palette_key": "should have",
           "ok": false,
-          "gloss": "Criticism \u2014 not speculation",
-          "note": "'Should have had an appointment' implies he was supposed to but perhaps didn't. It's a completely different function \u2014 criticism or unfulfilled expectation."
+          "gloss": "Criticism — not speculation",
+          "note": "'Should have had an appointment' implies he was supposed to but perhaps didn't. It's a completely different function — criticism or unfulfilled expectation."
         }
       ],
       "sentence_type": "declarative",
@@ -1306,8 +1392,8 @@
         "may have",
         "should have"
       ],
-      "feedback_correct": "'Might have' is the right choice for past speculation when you have no evidence \u2014 you're imagining possibilities rather than reasoning from clues. 'I imagine' in the sentence reinforces that this is pure guesswork.",
-      "feedback_wrong": "'Must have' implies confident past deduction from evidence \u2014 but the context says your colleague left without explanation, so you have no basis for confidence. 'Should have' expresses past criticism or unfulfilled expectation. 'Might have' honestly signals that you're speculating without facts."
+      "feedback_correct": "'Might have' is the right choice for past speculation when you have no evidence — you're imagining possibilities rather than reasoning from clues. 'I imagine' in the sentence reinforces that this is pure guesswork.",
+      "feedback_wrong": "'Must have' implies confident past deduction from evidence — but the context says your colleague left without explanation, so you have no basis for confidence. 'Should have' expresses past criticism or unfulfilled expectation. 'Might have' honestly signals that you're speculating without facts."
     },
     {
       "id": "cond-003",
@@ -1318,7 +1404,7 @@
         "would/could",
         "would/might"
       ],
-      "context": "Imagining a hypothetical situation \u2014 you don't actually have a million pounds.",
+      "context": "Imagining a hypothetical situation — you don't actually have a million pounds.",
       "before": "If I had a million pounds, I",
       "after": "travel the world.",
       "slot_after_modal": "",
@@ -1328,34 +1414,36 @@
           "palette_key": "would",
           "ok": true,
           "gloss": "Confident hypothetical intention",
-          "note": "The classic second conditional main clause. 'Would' presents the outcome as a firm intention \u2014 what you'd definitely do."
+          "note": "The classic second conditional main clause. 'Would' presents the outcome as a firm intention — what you'd definitely do."
         },
         {
           "word": "could",
           "palette_key": "could",
-          "ok": true,
-          "gloss": "Hypothetical ability \u2014 opens a possibility",
-          "note": "'Could' shifts the meaning slightly \u2014 it's no longer about intention but about what would become possible. 'I'd have the means to travel.'"
+          "ok": false,
+          "gloss": "Hypothetical ability — opens a possibility",
+          "note": "'Could travel' shifts from intention to potential — it would become possible, not necessarily what you'd do. 'Would' expresses a firm hypothetical intention.",
+          "context_error": true
         },
         {
           "word": "might",
           "palette_key": "might",
-          "ok": true,
-          "gloss": "Tentative hypothetical \u2014 not fully committed",
-          "note": "'Might' suggests you're not even sure what you'd do. More honest than 'would' if you genuinely haven't decided."
+          "ok": false,
+          "gloss": "Tentative hypothetical — not fully committed",
+          "note": "'Might' suggests you genuinely haven't decided what you'd do with a million pounds. More honest if true, but 'would' is the standard and most natural second conditional choice.",
+          "context_error": true
         },
         {
           "word": "should",
           "palette_key": "should",
           "ok": false,
           "gloss": "Wrong meaning in this context",
-          "note": "'I should travel the world' reads as obligation or advice \u2014 not a hypothetical outcome. It doesn't function as a second conditional consequent here."
+          "note": "'I should travel the world' reads as obligation or advice — not a hypothetical outcome. It doesn't function as a second conditional consequent here."
         },
         {
           "word": "will",
           "palette_key": "will",
           "ok": false,
-          "gloss": "Wrong tense \u2014 makes it first conditional",
+          "gloss": "Wrong tense — makes it first conditional",
           "note": "'If I had a million pounds, I will travel' mixes tenses incorrectly. 'Will' belongs in the first conditional where the situation is real and possible."
         }
       ],
@@ -1365,8 +1453,8 @@
         "might",
         "will"
       ],
-      "feedback_correct": "'Would' is the standard choice for the main clause of a second conditional (a hypothetical 'if\u2026' sentence about something that isn't real). 'If I had a million pounds' signals that you don't \u2014 so the consequence belongs in the hypothetical world of 'would'.",
-      "feedback_wrong": "'Could' and 'might' are possible in second conditionals but change the meaning \u2014 'could travel' means it would become possible, 'might travel' suggests uncertainty about what you'd do. 'Will' belongs in first conditionals about real, possible situations \u2014 not hypothetical ones like this. 'Would' is the most direct and natural choice."
+      "feedback_correct": "'Would' is the standard choice for the main clause of a second conditional (a hypothetical 'if…' sentence about something that isn't real). 'If I had a million pounds' signals that you don't — so the consequence belongs in the hypothetical world of 'would'.",
+      "feedback_wrong": "'Could' and 'might' are possible in second conditionals but change the meaning — 'could travel' means it would become possible, 'might travel' suggests uncertainty about what you'd do. 'Will' belongs in first conditionals about real, possible situations — not hypothetical ones like this. 'Would' is the most direct and natural choice."
     },
     {
       "id": "cond-004",
@@ -1392,30 +1480,33 @@
         {
           "word": "might",
           "palette_key": "might",
-          "ok": true,
+          "ok": false,
           "gloss": "Softer, more tentative advice",
-          "note": "Gentler than 'would' \u2014 leaves the decision entirely with your friend. Very polite."
+          "note": "Gentler than 'would' — leaves the decision entirely with your friend. But 'If I were you, I would' is the classic advice structure; 'might' makes the recommendation too tentative.",
+          "context_error": true
         },
         {
           "word": "could",
           "palette_key": "could",
-          "ok": true,
+          "ok": false,
           "gloss": "Presenting it as an option",
-          "note": "'Could' frames job-hunting as one possibility among others \u2014 less directive than 'would'."
+          "note": "Frames job-hunting as one possibility among others — less directive than 'would'. Use it if you want to be genuinely non-prescriptive, but 'would' is the more natural advice choice here.",
+          "context_error": true
         },
         {
           "word": "should",
           "palette_key": "should",
-          "ok": true,
+          "ok": false,
           "gloss": "Stronger recommendation",
-          "note": "Stronger than 'would' \u2014 closer to direct advice than a hypothetical. 'If I were you, I should' is slightly old-fashioned but still used."
+          "note": "Stronger than 'would' — closer to direct advice than a hypothetical. 'If I were you, I should' is slightly old-fashioned and sounds more prescriptive than the classic 'I would'.",
+          "context_error": true
         },
         {
           "word": "must",
           "palette_key": "must",
           "ok": false,
           "gloss": "Too forceful for this structure",
-          "note": "'If I were you, I must look for a new job' sounds unnatural \u2014 'must' doesn't fit comfortably in second conditional main clauses."
+          "note": "'If I were you, I must look for a new job' sounds unnatural — 'must' doesn't fit comfortably in second conditional main clauses."
         }
       ],
       "sentence_type": "declarative",
@@ -1424,8 +1515,8 @@
         "could",
         "might"
       ],
-      "feedback_correct": "'Would' in 'If I were you, I would\u2026' is the classic advice structure in English. It presents the action as a firm hypothetical intention \u2014 what the speaker would definitely do in the other person's situation.",
-      "feedback_wrong": "'Should' is slightly stronger and can sound more prescriptive. 'Could' and 'might' are softer \u2014 they present the action as one option rather than a clear recommendation. 'Would' strikes the right balance: confident but hypothetical (imagining something that isn't real), which is exactly what advice using 'If I were you' requires."
+      "feedback_correct": "'Would' in 'If I were you, I would…' is the classic advice structure in English. It presents the action as a firm hypothetical intention — what the speaker would definitely do in the other person's situation.",
+      "feedback_wrong": "'Should' is slightly stronger and can sound more prescriptive. 'Could' and 'might' are softer — they present the action as one option rather than a clear recommendation. 'Would' strikes the right balance: confident but hypothetical (imagining something that isn't real), which is exactly what advice using 'If I were you' requires."
     },
     {
       "id": "cond-005",
@@ -1451,30 +1542,32 @@
         {
           "word": "could have",
           "palette_key": "could have",
-          "ok": true,
-          "gloss": "Past possibility \u2014 less certain",
-          "note": "'Could have caught' means it would have been possible \u2014 but perhaps not guaranteed. Maybe the bus was already pulling away."
+          "ok": false,
+          "gloss": "Past possibility — less certain",
+          "note": "'Could have caught' means it would have been possible — but not certain. 'Would have' expresses the confident counterfactual outcome (you're sure you'd have caught it if you'd left earlier).",
+          "context_error": true
         },
         {
           "word": "might have",
           "palette_key": "might have",
-          "ok": true,
+          "ok": false,
           "gloss": "Tentative past counterfactual",
-          "note": "The weakest of the three. 'Might have' leaves real doubt \u2014 even leaving earlier might not have been enough."
+          "note": "The weakest option — 'might have' leaves real doubt about whether leaving earlier would have been enough. 'Would have' is the confident third conditional choice.",
+          "context_error": true
         },
         {
           "word": "should have",
           "palette_key": "should have",
           "ok": false,
-          "gloss": "Criticism \u2014 not a conditional outcome",
-          "note": "'Should have caught the bus' is a criticism of yourself \u2014 implying you were supposed to catch it. It doesn't function as a conditional consequent."
+          "gloss": "Criticism — not a conditional outcome",
+          "note": "'Should have caught the bus' is a criticism of yourself — implying you were supposed to catch it. It doesn't function as a conditional consequent."
         },
         {
           "word": "must have",
           "palette_key": "must have",
           "ok": false,
-          "gloss": "Deduction \u2014 not a hypothetical",
-          "note": "'Must have caught the bus' would be a deduction about what actually happened \u2014 not a hypothetical about what would have happened."
+          "gloss": "Deduction — not a hypothetical",
+          "note": "'Must have caught the bus' would be a deduction about what actually happened — not a hypothetical about what would have happened."
         }
       ],
       "sentence_type": "declarative",
@@ -1483,8 +1576,8 @@
         "might have",
         "should have"
       ],
-      "feedback_correct": "'Would have' is the standard main clause for a third conditional (imagining a different past outcome). The sentence describes what would have happened if things had been different \u2014 you didn't leave earlier, so you didn't catch the bus. 'Would have' expresses that certain counterfactual (imagined) result.",
-      "feedback_wrong": "'Could have' suggests the outcome would have been possible but not certain. 'Might have' introduces even more doubt. 'Should have' shifts the meaning entirely \u2014 it expresses past criticism (implying you were supposed to catch the bus), not a hypothetical outcome. 'Would have' is the correct choice for a confident counterfactual result."
+      "feedback_correct": "'Would have' is the standard main clause for a third conditional (imagining a different past outcome). The sentence describes what would have happened if things had been different — you didn't leave earlier, so you didn't catch the bus. 'Would have' expresses that certain counterfactual (imagined) result.",
+      "feedback_wrong": "'Could have' suggests the outcome would have been possible but not certain. 'Might have' introduces even more doubt. 'Should have' shifts the meaning entirely — it expresses past criticism (implying you were supposed to catch the bus), not a hypothetical outcome. 'Would have' is the correct choice for a confident counterfactual result."
     },
     {
       "id": "cond-006",
@@ -1510,30 +1603,32 @@
         {
           "word": "could have",
           "palette_key": "could have",
-          "ok": true,
+          "ok": false,
           "gloss": "It would have been possible",
-          "note": "'Could have gone better' \u2014 the potential was there. Slightly more cautious than 'would have'."
+          "note": "'Could have gone better' suggests the potential was there but the outcome wasn't certain. 'Would have' expresses a clear, confident link between reading the brief and the outcome.",
+          "context_error": true
         },
         {
           "word": "might have",
           "palette_key": "might have",
-          "ok": true,
+          "ok": false,
           "gloss": "A real possibility, but not certain",
-          "note": "Leaves room for doubt \u2014 maybe other factors would still have caused problems."
+          "note": "Leaves room for doubt — perhaps other factors would still have caused problems. 'Would have' is the more confident and natural third conditional choice here.",
+          "context_error": true
         },
         {
           "word": "should have",
           "palette_key": "should have",
           "ok": false,
-          "gloss": "Expectation \u2014 not a conditional outcome",
+          "gloss": "Expectation — not a conditional outcome",
           "note": "'The presentation should have gone better' is a separate statement of expectation or regret, not a conditional consequence. It doesn't complete the if-clause."
         },
         {
           "word": "must have",
           "palette_key": "must have",
           "ok": false,
-          "gloss": "Deduction about the past \u2014 wrong function",
-          "note": "'Must have gone better' would be a deduction about what actually happened. Here we're talking about a hypothetical \u2014 what would have happened under different circumstances."
+          "gloss": "Deduction about the past — wrong function",
+          "note": "'Must have gone better' would be a deduction about what actually happened. Here we're talking about a hypothetical — what would have happened under different circumstances."
         }
       ],
       "sentence_type": "declarative",
@@ -1542,8 +1637,8 @@
         "might have",
         "should have"
       ],
-      "feedback_correct": "'Would have' is the correct main clause for a third conditional \u2014 it describes the certain outcome that would have followed if the condition had been met. Reading the brief properly would definitely have changed the result: 'would have gone better' expresses that direct counterfactual (imagined past) link.",
-      "feedback_wrong": "'Could have gone better' suggests it would merely have been possible for things to improve \u2014 weaker than the situation warrants. 'Might have' introduces even more uncertainty. 'Should have gone better' expresses expectation or criticism, not a hypothetical result. 'Would have' correctly signals a confident counterfactual outcome."
+      "feedback_correct": "'Would have' is the correct main clause for a third conditional — it describes the certain outcome that would have followed if the condition had been met. Reading the brief properly would definitely have changed the result: 'would have gone better' expresses that direct counterfactual (imagined past) link.",
+      "feedback_wrong": "'Could have gone better' suggests it would merely have been possible for things to improve — weaker than the situation warrants. 'Might have' introduces even more uncertainty. 'Should have gone better' expresses expectation or criticism, not a hypothetical result. 'Would have' correctly signals a confident counterfactual outcome."
     },
     {
       "id": "obl-001",
@@ -1563,36 +1658,39 @@
           "word": "must",
           "palette_key": "must",
           "ok": true,
-          "gloss": "Strong internal obligation \u2014 the speaker's authority",
-          "note": "'Must' here comes from the doctor's professional judgement. It's a personal instruction \u2014 strong and direct."
+          "gloss": "Strong internal obligation — the speaker's authority",
+          "note": "'Must' here comes from the doctor's professional judgement. It's a personal instruction — strong and direct."
         },
         {
           "word": "have to",
           "palette_key": "have to",
-          "ok": true,
-          "gloss": "External obligation \u2014 the medical facts require it",
-          "note": "'Have to' shifts the source of obligation outward \u2014 it's not just the doctor's opinion, it's what the medical evidence demands."
+          "ok": false,
+          "gloss": "External obligation — the medical facts require it",
+          "note": "Very close to 'must' but shifts the source of obligation outward — as if external medical rules require it rather than the doctor's personal instruction. 'Must' better reflects the doctor's own authority here.",
+          "context_error": true
         },
         {
           "word": "need to",
           "palette_key": "need to",
-          "ok": true,
-          "gloss": "Necessity \u2014 slightly softer than must",
-          "note": "Very close to 'have to' in meaning. 'Need to' often feels slightly warmer and less authoritative than 'must'."
+          "ok": false,
+          "gloss": "Necessity — slightly softer than must",
+          "note": "Slightly softer and less authoritative than 'must'. 'Need to' implies necessity but not the doctor's direct personal instruction. For an urgent health command, 'must' is stronger.",
+          "context_error": true
         },
         {
           "word": "should",
           "palette_key": "should",
-          "ok": true,
-          "gloss": "Recommendation \u2014 weaker than obligation",
-          "note": "'Should' is advice, not a requirement. For a doctor dealing with high blood pressure, 'should' may understate the urgency."
+          "ok": false,
+          "gloss": "Recommendation — weaker than obligation",
+          "note": "A recommendation — weaker than the situation demands. For a doctor advising a patient with high blood pressure, 'should' understates the urgency of the instruction.",
+          "context_error": true
         },
         {
           "word": "needn't",
           "palette_key": "needn't",
           "ok": false,
-          "gloss": "No necessity \u2014 opposite meaning",
-          "note": "'Needn't reduce your salt intake' tells the patient it isn't necessary \u2014 the exact opposite of the intended advice."
+          "gloss": "No necessity — opposite meaning",
+          "note": "'Needn't reduce your salt intake' tells the patient it isn't necessary — the exact opposite of the intended advice."
         }
       ],
       "sentence_type": "declarative",
@@ -1601,8 +1699,8 @@
         "need to",
         "have to"
       ],
-      "feedback_correct": "'Must' here comes from the doctor's own professional authority \u2014 it's a direct, personal instruction. In medical advice, 'must' signals that this is not optional: the doctor's judgement requires it. It is the strongest and most appropriate choice when a professional is giving an urgent health instruction.",
-      "feedback_wrong": "'Should' is a recommendation \u2014 weaker than the situation demands for a doctor advising a patient with high blood pressure. 'Need to' and 'have to' both express necessity but shift the source of obligation outward, as if external rules require it rather than the doctor's direct instruction. 'Must' best reflects the doctor's personal authority."
+      "feedback_correct": "'Must' here comes from the doctor's own professional authority — it's a direct, personal instruction. In medical advice, 'must' signals that this is not optional: the doctor's judgement requires it. It is the strongest and most appropriate choice when a professional is giving an urgent health instruction.",
+      "feedback_wrong": "'Should' is a recommendation — weaker than the situation demands for a doctor advising a patient with high blood pressure. 'Need to' and 'have to' both express necessity but shift the source of obligation outward, as if external rules require it rather than the doctor's direct instruction. 'Must' best reflects the doctor's personal authority."
     },
     {
       "id": "obl-002",
@@ -1613,44 +1711,45 @@
         "don't have to/mustn't",
         "needn't/mustn't"
       ],
-      "context": "A colleague asks if they need to submit a timesheet this week \u2014 the system is being updated.",
+      "context": "A colleague asks if they need to submit a timesheet this week — the system is being updated.",
       "before": "You",
-      "after": "submit one this week \u2014 the system is down.",
+      "after": "submit one this week — the system is down.",
       "slot_after_modal": "",
       "modals": [
         {
           "word": "don't have to",
           "palette_key": "don't have to",
           "ok": true,
-          "gloss": "No obligation \u2014 it's not required",
+          "gloss": "No obligation — it's not required",
           "note": "The system being down removes the requirement. 'Don't have to' correctly signals that submission is optional this week."
         },
         {
           "word": "needn't",
           "palette_key": "needn't",
-          "ok": true,
-          "gloss": "No necessity \u2014 slightly more formal",
-          "note": "Means the same as 'don't have to' but sounds more formal or old-fashioned. Still perfectly correct."
+          "ok": false,
+          "gloss": "No necessity — slightly more formal",
+          "note": "Means the same as 'don't have to' but sounds more formal or old-fashioned. Technically correct, but in modern conversational English, 'don't have to' is the natural choice.",
+          "context_error": true
         },
         {
           "word": "mustn't",
           "palette_key": "mustn't",
           "ok": false,
-          "gloss": "Prohibition \u2014 dangerously wrong here",
-          "note": "This is the classic learner error. 'Mustn't submit' means it's forbidden \u2014 as if submitting would cause a problem. 'Don't have to' means it simply isn't required. Very different."
+          "gloss": "Prohibition — dangerously wrong here",
+          "note": "This is the classic learner error. 'Mustn't submit' means it's forbidden — as if submitting would cause a problem. 'Don't have to' means it simply isn't required. Very different."
         },
         {
           "word": "shouldn't",
           "palette_key": "shouldn't",
           "ok": false,
-          "gloss": "Advice against \u2014 also misleading",
+          "gloss": "Advice against — also misleading",
           "note": "'Shouldn't submit' implies it would be a bad idea to do so. 'Don't have to' simply removes the obligation without discouraging submission."
         },
         {
           "word": "can't",
           "palette_key": "can't",
           "ok": false,
-          "gloss": "Inability \u2014 implies the system blocks submission",
+          "gloss": "Inability — implies the system blocks submission",
           "note": "'Can't submit' suggests the system prevents it. That may be true, but the intended message is about obligation, not ability."
         }
       ],
@@ -1660,8 +1759,8 @@
         "needn't",
         "shouldn't"
       ],
-      "feedback_correct": "'Don't have to' signals absence of obligation (meaning there is no rule or requirement \u2014 you can submit, but you don't have to). The system being down removes the requirement for this week \u2014 the colleague is free to skip it without any negative consequence.",
-      "feedback_wrong": "This is one of the most important distinctions in English grammar. 'Mustn't' means it is forbidden \u2014 which would wrongly imply that submitting a timesheet would cause a problem. 'Needn't' means the same as 'don't have to' but sounds more formal. 'Shouldn't' advises against it, implying it would be a bad idea to submit. Only 'don't have to' correctly removes the obligation without adding prohibition."
+      "feedback_correct": "'Don't have to' signals absence of obligation (meaning there is no rule or requirement — you can submit, but you don't have to). The system being down removes the requirement for this week — the colleague is free to skip it without any negative consequence.",
+      "feedback_wrong": "This is one of the most important distinctions in English grammar. 'Mustn't' means it is forbidden — which would wrongly imply that submitting a timesheet would cause a problem. 'Needn't' means the same as 'don't have to' but sounds more formal. 'Shouldn't' advises against it, implying it would be a bad idea to submit. Only 'don't have to' correctly removes the obligation without adding prohibition."
     }
   ]
 }
