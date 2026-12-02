@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}</style>
+<title>The Flavours of Sicily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+ --bg: #F8F5EE;
+ --surface: #ffffff;
+ --parchment: #EDE8DC;
+ --rule: #D8D0C4;
+ --ink: #1c1a16;
+ --ink-soft: #5a5246;
+ --wine: #7a1f2b; /* Nero d'Avola wine: vocabulary (key words) */
+ --wine-wash: #f5e1e3;
+ --lagoon: #0d3530; /* Mediterranean sea: grammar focus */
+ --lagoon-md: #2a7a72;
+ --lagoon-wash: #c8e8e6;
+ --gold: #B8922A; /* decorative only */
+ --amber-dk: #5c3a10; --amber-md: #8b5e1a; --amber-lt: #fce8c8;
+ --plum-dk: #3d1a52; --plum-md: #5c3060; --plum-lt: #e2ccf5;
+ --slate-dk: #2c3a4c; --slate-md: #3a4a5c; --slate-lt: #d8dfe6;
+ --rose-md: #7a3040;
+ --now: #fdf3d6;
+ --btn-bg: #1c1a16; --btn-fg: #F8F5EE;
+ --shadow: 0 1px 4px rgba(28,26,22,0.10);
+ --f-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+ --f-body: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+ --f-label: 'Fira Code', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+ --radius: 6px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+ --bg:#17150f; --surface:#211e17; --parchment:#2a261d; --rule:#3d382d; --ink:#efe9dc; --ink-soft:#b9b0a0;
+ --wine:#f0a3ad; --wine-wash:#3a1d22; --lagoon:#9fdcd5; --lagoon-md:#5fb3aa; --lagoon-wash:#14322f;
+ --amber-dk:#f3c98a; --amber-md:#c08a3a; --amber-lt:#33270f; --plum-dk:#ddc2f2; --plum-md:#9a6ab0; --plum-lt:#2c1f36;
+ --slate-dk:#cdd8e6; --slate-md:#7d8ea3; --slate-lt:#222a34; --rose-md:#e59aa8; --now:#33301c;
+ --btn-bg:#efe9dc; --btn-fg:#17150f; --shadow:0 1px 4px rgba(0,0,0,0.4); color-scheme: dark; } }
+:root[data-theme="dark"] {
+ --bg:#17150f; --surface:#211e17; --parchment:#2a261d; --rule:#3d382d; --ink:#efe9dc; --ink-soft:#b9b0a0;
+ --wine:#f0a3ad; --wine-wash:#3a1d22; --lagoon:#9fdcd5; --lagoon-md:#5fb3aa; --lagoon-wash:#14322f;
+ --amber-dk:#f3c98a; --amber-md:#c08a3a; --amber-lt:#33270f; --plum-dk:#ddc2f2; --plum-md:#9a6ab0; --plum-lt:#2c1f36;
+ --slate-dk:#cdd8e6; --slate-md:#7d8ea3; --slate-lt:#222a34; --rose-md:#e59aa8; --now:#33301c;
+ --btn-bg:#efe9dc; --btn-fg:#17150f; --shadow:0 1px 4px rgba(0,0,0,0.4); color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin:0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.75; }
+.wrap { max-width: 46rem; margin: 0 auto; padding-block: 2.5rem 4rem;
+ padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.2; margin: 0; }
+.label { font-family: var(--f-label); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--lagoon); }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, .v:focus-visible { outline: 2px solid var(--lagoon-md); outline-offset: 2px; }
+
+header.top { display: grid; gap: 0.6rem; margin-bottom: 1.8rem; }
+header.top h1 { font-size: clamp(2.1rem, 6vw, 3rem); font-weight: 700; }
+header.top .it { font-family: var(--f-display); font-style: italic; font-size: 1.25rem; color: var(--ink-soft); }
+.meta { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.3rem; }
+.meta span { font-family: var(--f-label); font-size: 0.66rem; letter-spacing: 0.04em; padding: 0.15rem 0.6rem;
+ border: 1.5px solid var(--rule); border-radius: 3px; color: var(--ink-soft); background: var(--surface); }
+
+figure.plate { margin: 0 0 2.6rem; }
+figure.plate img, figure.plate .plate-svg { width: 100%; max-width: 100%; height: auto; display: block; border-radius: var(--radius);
+ border: 1px solid var(--rule); box-shadow: var(--shadow); }
+figure.plate figcaption { font-size: 0.85rem; color: var(--ink-soft); font-style: italic; margin-top: 0.5rem; }
+
+section { margin-bottom: 3.2rem; }
+.sec-head { display: grid; gap: 0.2rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--rule); margin-bottom: 1.2rem; }
+.sec-head h2 { font-size: 1.65rem; }
+.intro { color: var(--ink-soft); font-size: 0.95rem; margin: 0 0 1rem; }
+
+.player { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: var(--shadow);
+ padding: 0.9rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.2rem; margin-bottom: 1rem; }
+.play-main { display: inline-flex; align-items: center; gap: 0.55rem; background: var(--btn-bg); color: var(--btn-fg);
+ border: 0; border-radius: 999px; padding: 0.55rem 1.15rem 0.55rem 0.9rem; font-family: var(--f-label); font-size: 0.8rem; }
+.play-main svg { width: 16px; height: 16px; fill: currentColor; }
+.status { font-family: var(--f-label); font-size: 0.72rem; color: var(--ink-soft); min-width: 9rem; }
+.seg { display: inline-flex; border: 1.5px solid var(--rule); border-radius: 999px; overflow: hidden; }
+.seg button, .tog { background: var(--bg); border: 0; padding: 0.25rem 0.75rem; font-family: var(--f-label); font-size: 0.7rem; color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--parchment); box-shadow: inset 0 0 0 1.5px var(--gold); }
+.seg button[aria-pressed="true"]::before, .tog[aria-pressed="true"]::before { content: "✓ "; }
+.tools { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 1.4rem; }
+.tools .label { margin-right: 0.2rem; color: var(--ink-soft); }
+.tog { border: 1.5px solid var(--rule); border-radius: 999px; }
+.tog[aria-pressed="true"] { background: var(--parchment); border-color: var(--gold); }
+
+.passage p { position: relative; margin: 0 0 1.1rem; padding: 0.35rem 0.6rem 0.35rem 2.6rem; border-radius: var(--radius);
+ transition: background 0.3s; font-size: 1.06rem; }
+.passage p.now { background: var(--now); }
+.pbtn { position: absolute; left: 0.2rem; top: 0.55rem; width: 1.9rem; height: 1.9rem; border-radius: 50%;
+ border: 1.5px solid var(--rule); background: var(--surface); display: grid; place-items: center; padding: 0; }
+.pbtn svg { width: 11px; height: 11px; fill: var(--ink); }
+.pbtn:hover { border-color: var(--gold); }
+.passage .v { font-weight: 600; color: inherit; cursor: pointer; border-radius: 2px; }
+.show-vocab .passage .v { color: var(--wine); border-bottom: 1.5px dotted var(--wine); }
+.passage .m { font-weight: inherit; }
+.show-modal .passage .m { color: var(--lagoon); font-weight: 600; background: var(--lagoon-wash); padding: 0 0.2em; border-radius: 3px; }
+.passage i { font-style: italic; }
+.key { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.4rem; }
+.key b { font-weight: 600; }
+.key .kv { color: var(--wine); border-bottom: 1.5px dotted var(--wine); }
+.key .km { color: var(--lagoon); background: var(--lagoon-wash); padding: 0 0.25em; border-radius: 3px; }
+
+.howto { background: var(--slate-lt); border-left: 3px solid var(--slate-md); border-radius: 0 var(--radius) var(--radius) 0;
+ padding: 0.75rem 1rem; font-size: 0.9rem; margin-bottom: 1.2rem; }
+.howto strong { font-family: var(--f-label); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--slate-dk); display: block; margin-bottom: 0.2rem; }
+.rs { font-family: var(--f-label); font-size: 0.86rem; letter-spacing: 0; }
+.vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0.9rem; }
+.vcard { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 0.9rem 1rem 1rem;
+ display: grid; gap: 0.45rem; align-content: start; min-width: 0; transition: box-shadow 0.3s, border-color 0.3s; scroll-margin-top: 1.5rem; }
+.vcard.flash { border-color: var(--wine); box-shadow: 0 0 0 3px var(--wine-wash); }
+.vtop { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.vtop h3 { font-size: 1.35rem; font-weight: 600; color: var(--wine); }
+.pos { font-family: var(--f-label); font-size: 0.64rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.08em; }
+.say { margin-left: auto; display: inline-flex; align-items: center; gap: 0.35rem; border: 1.5px solid var(--rule); border-radius: 999px;
+ background: var(--bg); padding: 0.15rem 0.6rem 0.15rem 0.45rem; font-family: var(--f-label); font-size: 0.68rem; }
+.say svg, .ex-btn svg { width: 14px; height: 14px; fill: var(--ink); flex: none; }
+.say:hover, .ex-btn:hover { border-color: var(--gold); }
+.def { margin: 0; font-size: 0.95rem; }
+.ex { display: flex; gap: 0.5rem; align-items: flex-start; font-style: italic; font-size: 0.93rem; color: var(--ink-soft); margin: 0; }
+.ex-btn { flex: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; border: 1.5px solid var(--rule); background: var(--bg); display: grid; place-items: center; padding: 0; margin-top: 0.1rem; }
+.pron-line { display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; align-items: baseline; }
+.pron-note { font-size: 0.84rem; color: var(--ink-soft); margin: 0; }
+.no-pron .pron { display: none; }
+
+.callout { border-left: 3px solid; border-radius: 0 var(--radius) var(--radius) 0; padding: 0.85rem 1.1rem; margin: 1rem 0; font-size: 0.95rem; }
+.callout > strong { display: block; font-family: var(--f-label); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.3rem; }
+.callout p { margin: 0 0 0.4rem; } .callout p:last-child { margin: 0; }
+.c-teal { background: var(--lagoon-wash); border-color: var(--lagoon-md); } .c-teal > strong { color: var(--lagoon); }
+.c-amber { background: var(--amber-lt); border-color: var(--amber-md); } .c-amber > strong { color: var(--amber-dk); }
+.c-plum { background: var(--plum-lt); border-color: var(--plum-md); } .c-plum > strong { color: var(--plum-dk); }
+.mgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0.9rem; margin: 1rem 0 1.4rem; }
+.mcard { background: var(--surface); border: 1px solid var(--rule); border-top: 3px solid var(--lagoon-md); border-radius: var(--radius); padding: 0.85rem 1rem; min-width: 0; }
+.mcard h3 { font-size: 1.5rem; color: var(--lagoon); font-style: italic; }
+.mcard .use { font-family: var(--f-label); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); margin: 0.1rem 0 0.5rem; }
+.mcard p { margin: 0 0 0.5rem; font-size: 0.92rem; }
+.mcard q { font-style: italic; quotes: "“" "”"; }
+.mcard .m, .callout .m, td .m { color: var(--lagoon); font-weight: 600; }
+.formula { font-family: var(--f-label); font-size: 0.85rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px;
+ padding: 0.5rem 0.8rem; display: inline-block; margin: 0.3rem 0; box-shadow: 3px 3px 0 rgba(28,26,22,0.12); }
+.ok { color: var(--lagoon); font-style: italic; } .no { color: var(--rose-md); font-style: italic; text-decoration: line-through; opacity: 0.85; }
+.tbl { overflow-x: auto; margin: 1rem 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 32rem; }
+th { font-family: var(--f-label); font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.08em; text-align: left;
+ background: var(--ink); color: var(--bg); padding: 0.5rem 0.8rem; font-weight: 500; }
+td { padding: 0.5rem 0.8rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr:nth-child(even) td { background: var(--parchment); }
+.refs { font-size: 0.85rem; color: var(--ink-soft); }
+footer { border-top: 1px solid var(--rule); padding-top: 1rem; font-size: 0.82rem; color: var(--ink-soft); }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+ width: min(30rem, calc(100% - 32px)); background: var(--btn-bg); color: var(--btn-fg); border-radius: var(--radius);
+ padding: 0.7rem 1rem; font-size: 0.88rem; box-shadow: 0 6px 20px rgba(0,0,0,0.25); z-index: 20; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+@media (max-width: 480px) { .passage p { padding-left: 2.4rem; font-size: 1rem; } .status { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="wrap show-vocab show-modal" id="page">
+ <header class="top">
+ <div class="label">Reading · Food &amp; Culture · Southern Italy</div>
+ <h1>The Flavours of Sicily</h1>
+ <div class="it">I sapori della Sicilia</div>
+ <div class="meta"><span>Level B2</span><span>9 key words</span><span>Grammar: Indefinite pronouns</span><span>British English audio</span></div>
+ </header>
+
+ <figure class="plate">
+ <img src="sicily-map.jpg" width="1600" height="1195" alt="Hand-drawn coloured pencil and dark brown ink culinary map of Sicily framed by a thin double-line border with small four-pointed stars in each corner and the title SICILY centred at the top. The island is surrounded by pale blue sea waves and shows Palermo, Bronte, smoking Mount Etna, and Catania, encircled by six labelled illustrations: arancini, caponata, pasta alla Norma, sarde a beccafico, cannoli, and Marsala." style="width:100%;height:auto;display:block">
+ <figcaption>The labels are in Italian. How many of them can you find in the passage below?</figcaption>
+ </figure>
+
+ <section id="read">
+ <div class="sec-head"><div class="label">Listen &amp; read</div><h2>The passage</h2></div>
+ <p class="intro">Press play to hear the whole passage, or use the small button beside any paragraph to hear just that one. Tap a word in red to jump to its vocabulary card.</p>
+
+ <div class="player" role="group" aria-label="Passage audio">
+ <button type="button" class="play-main" id="playAll" aria-label="Play the passage">
+ <svg viewBox="0 0 16 16" aria-hidden="true" id="playIcon"><path d="M4 2.5v11l9-5.5z"/></svg><span id="playLabel">Play passage</span>
+ </button>
+ <span class="status" id="status" aria-live="polite">5 paragraphs</span>
+ <div class="seg" role="group" aria-label="Speed">
+ <button type="button" id="spdN" aria-pressed="true">Natural</button>
+ <button type="button" id="spdS" aria-pressed="false">Steady</button>
+ </div>
+ </div>
+
+ <div class="tools">
+ <span class="label">Highlight</span>
+ <button type="button" class="tog" id="togV" aria-pressed="true">Key words</button>
+ <button type="button" class="tog" id="togM" aria-pressed="true">Indefinite pronouns</button>
+ </div>
+
+ <div class="passage" id="passage">
+ <p id="rdg-01"><button type="button" class="pbtn" data-p="0" aria-label="Play paragraph 1"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button>Standing at the maritime crossroads of the central Mediterranean, Sicily has absorbed <span class="v" tabindex="0" role="button" data-v="culinary">culinary</span> influences for more than two millennia, yet its table remains unmistakably its own. Greek settlers planted the earliest vineyards and olive groves along the coast, whilst Arab rulers later introduced citrus orchards, almonds, and sugar cane, transforming <span class="m">everything</span> from savoury stews to festive sweets. Norman, Spanish, and French courts subsequently left their own refined techniques behind, blending royal pastry-making with humble peasant staples. Above the eastern plain rises Etna, Europe's highest active volcano, whose mineral-rich ash nourishes orchards and vines across the island. Because waves of migration shaped every valley differently, <span class="m">nobody</span> can define Sicilian cooking through a single dish or tradition.</p>
+
+ <p id="rdg-02"><button type="button" class="pbtn" data-p="1" aria-label="Play paragraph 2"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button>At the heart of daily cooking lies an <span class="v" tabindex="0" role="button" data-v="abundance">abundance</span> of sun-ripened produce harvested from coastal plains and terraced hillsides. Sweet plum tomatoes, glossy purple aubergines, wild fennel, and fragrant oregano form the <span class="v" tabindex="0" role="button" data-v="backbone">backbone</span> of countless family recipes. In the western capital of Palermo, bustling street markets display mounds of golden arancini (crisp fried rice balls stuffed with ragù or mozzarella) alongside steaming trays of caponata (sweet-and-sour aubergine stew cooked with celery, capers, and olives). Further east in Catania, cooks celebrate pasta alla Norma (short pasta tossed with fried aubergines, rich tomato sauce, and grated salted ricotta). Even on a modest budget, <span class="m">anyone</span> wandering through these morning markets discovers <span class="m">something</span> freshly prepared from simple local ingredients.</p>
+
+ <p id="rdg-03"><button type="button" class="pbtn" data-p="2" aria-label="Play paragraph 3"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button>Surrounded by three seas, the island <span class="v" tabindex="0" role="button" data-v="revel">revels</span> in coastal cooking that pairs fresh fish with bold, aromatic pantry staples. One of the best-loved specialities is sarde a beccafico (stuffed sardines baked with toasted breadcrumbs, pine nuts, raisins, and bay leaves), a dish invented by resourceful cooks who imitated the expensive roasted game birds once served to aristocrats. This <span class="v" tabindex="0" role="button" data-v="ingenuity">ingenuity</span> runs throughout Sicilian gastronomy, where <span class="m">nothing</span> edible is ever discarded and stale bread becomes a prized garnish. Alongside silvery anchovies and tuna, swordfish steaks are grilled over charcoal and dressed simply with lemon juice, olive oil, and wild herbs, ensuring that <span class="m">everyone</span> at the table tastes the clean brightness of the sea.</p>
+
+ <p id="rdg-04"><button type="button" class="pbtn" data-p="3" aria-label="Play paragraph 4"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button>Beyond its savoury repertoire, Sicily commands international <span class="v" tabindex="0" role="button" data-v="renown">renown</span> for volcanic wines, prized nuts, and elaborate desserts. On the high lava slopes near Bronte, growers cultivate emerald-green pistachios whose <span class="v" tabindex="0" role="button" data-v="distinctive">distinctive</span> aroma elevates both creamy pasta sauces and smooth summer gelato. Lower down, sun-drenched vineyards produce full-bodied reds alongside Marsala (fortified amber wine originally developed for maritime trade and still essential in classic sauces). No Sicilian feast concludes without cannoli (crisp pastry tubes filled at the last moment with sweet sheep's-milk ricotta and candied peel). Whenever <span class="m">someone</span> cracks through that crunchy shell at a village bakery, it becomes clear why <span class="m">everybody</span> treats Sicilian pastry-making as a serious craft.</p>
+
+ <p id="rdg-05"><button type="button" class="pbtn" data-p="4" aria-label="Play paragraph 5"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button>As evening cools the limestone piazzas from Palermo to Catania, the rhythm of island life naturally <span class="v" tabindex="0" role="button" data-v="gravitate">gravitates</span> towards the dinner table. Families linger for hours over shared platters, exchanging stories whilst courses arrive at an unhurried, generous pace that <span class="v" tabindex="0" role="button" data-v="embody">embodies</span> Mediterranean hospitality. Whether guests are sampling street snacks at dusk or sitting down to a Sunday banquet, <span class="m">no one</span> ever leaves a Sicilian gathering feeling hungry or overlooked. Rooted in history yet constantly renewed by modern chefs who honour ancestral harvests, this vibrant culinary heritage offers <span class="m">everything</span> a curious traveller could hope to experience: warmth, contrast, and unforgettable flavour in every single bite.</p>
+ </div>
+ <div class="key"><span><b class="kv">red</b> key words</span><span><b class="km">teal</b> indefinite pronouns</span></div>
+ </section>
+
+ <section id="vocab">
+ <div class="sec-head"><div class="label">Vocabulary &amp; pronunciation</div><h2>Key words</h2></div>
+ <div class="tools">
+ <span class="label">Respellings</span>
+ <button type="button" class="tog" id="togP" aria-pressed="true">Show pronunciation</button>
+ </div>
+ <div class="howto pron"><strong>Reading the respellings</strong>Capital letters show the strong (stressed) syllable. <span class="rs">uh</span> is the weak, lazy sound found in many unstressed syllables. A written <i>r</i> before a consonant or at the end of a word is silent in British English.</div>
+
+ <div class="vgrid" id="vgrid">
+ <article class="vcard" id="w-culinary">
+ <div class="vtop"><h3>culinary</h3><span class="pos">adjective</span>
+ <button type="button" class="say" data-a="glo-01" data-say="culinary"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z M11 5.5a3.5 3.5 0 0 1 0 5" stroke="currentColor" fill="none" stroke-width="1.4"/></svg>Hear it</button></div>
+ <div class="pron-line pron"><span class="rs">KUH-lih-nuh-ree</span></div>
+ <p class="def">Connected with cooking or the kitchen.</p>
+ <p class="ex"><button type="button" class="ex-btn" data-a="exp-01" data-say="The island's culinary traditions reflect centuries of Mediterranean trade and cultural exchange." aria-label="Hear the example"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button>The island's culinary traditions reflect centuries of Mediterranean trade and cultural exchange.</p>
+ <p class="pron-note pron">Italian has no short stressed <span class="rs">UH</span> sound, as in <i>CUP</i>. Open your jaw only a little and keep your lips relaxed, rather than opening wide for an Italian <i>a</i>.</p>
+ </article>
+
+ <article class="vcard" id="w-abundance">
+ <div class="vtop"><h3>abundance</h3><span class="pos">noun</span>
+ <button type="button" class="say" data-a="glo-02" data-say="abundance"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z M11 5.5a3.5 3.5 0 0 1 0 5" stroke="currentColor" fill="none" stroke-width="1.4"/></svg>Hear it</button></div>
+ <div class="pron-line pron"><span class="rs">uh-BUHN-duhns</span></div>
+ <p class="def">A very large quantity of something.</p>
+ <p class="ex"><button type="button" class="ex-btn" data-a="exp-02" data-say="During late summer, Sicilian orchards yield an abundance of figs, almonds, and sweet peaches." aria-label="Hear the example"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button>During late summer, Sicilian orchards yield an abundance of figs, almonds, and sweet peaches.</p>
+ <p class="pron-note pron">Notice how the opening vowel reduces to the weak lazy <span class="rs">uh</span> as in <i>TEACHER</i>, while the stressed middle syllable uses the short central <span class="rs">UH</span> as in <i>CUP</i>.</p>
+ </article>
+
+ <article class="vcard" id="w-backbone">
+ <div class="vtop"><h3>backbone</h3><span class="pos">noun</span>
+ <button type="button" class="say" data-a="glo-03" data-say="backbone"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z M11 5.5a3.5 3.5 0 0 1 0 5" stroke="currentColor" fill="none" stroke-width="1.4"/></svg>Hear it</button></div>
+ <div class="pron-line pron"><span class="rs">BAK-bohn</span></div>
+ <p class="def">The most important part of a system or tradition that gives it strength and structure.</p>
+ <p class="ex"><button type="button" class="ex-btn" data-a="exp-03" data-say="Good olive oil and sun-dried tomatoes form the backbone of many traditional southern dishes." aria-label="Hear the example"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button>Good olive oil and sun-dried tomatoes form the backbone of many traditional southern dishes.</p>
+ <p class="pron-note pron">For <span class="rs">A</span> as in <i>HAT</i>, drop your jaw all the way without rounding your lips, then let <span class="rs">oh</span> as in <i>HOME</i> glide smoothly towards a loose lip-rounding.</p>
+ </article>
+
+ <article class="vcard" id="w-revel">
+ <div class="vtop"><h3>revel</h3><span class="pos">verb</span>
+ <button type="button" class="say" data-a="glo-04" data-say="to revel"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z M11 5.5a3.5 3.5 0 0 1 0 5" stroke="currentColor" fill="none" stroke-width="1.4"/></svg>Hear it</button></div>
+ <div class="pron-line pron"><span class="rs">REV-ul</span></div>
+ <p class="def">To enjoy something greatly and take visible pleasure in it.</p>
+ <p class="ex"><button type="button" class="ex-btn" data-a="exp-04" data-say="Local food lovers revel in the lively atmosphere of Palermo's historic street markets." aria-label="Hear the example"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button>Local food lovers revel in the lively atmosphere of Palermo's historic street markets.</p>
+ <p class="pron-note pron">Keep the stressed <span class="rs">E</span> as in <i>BED</i> short and bright at the front of the mouth, then go straight to the <span class="rs">ul</span> ending: lift the back of your tongue as well, for the deeper <i>l</i> at the end of <i>bottle</i>.</p>
+ </article>
+
+ <article class="vcard" id="w-ingenuity">
+ <div class="vtop"><h3>ingenuity</h3><span class="pos">noun</span>
+ <button type="button" class="say" data-a="glo-05" data-say="ingenuity"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z M11 5.5a3.5 3.5 0 0 1 0 5" stroke="currentColor" fill="none" stroke-width="1.4"/></svg>Hear it</button></div>
+ <div class="pron-line pron"><span class="rs">in-juh-NYOO-uh-tee</span></div>
+ <p class="def">The ability to invent clever, original solutions using whatever is available.</p>
+ <p class="ex"><button type="button" class="ex-btn" data-a="exp-05" data-say="It took remarkable ingenuity to turn humble pantry scraps into dishes worthy of a royal banquet." aria-label="Hear the example"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button>It took remarkable ingenuity to turn humble pantry scraps into dishes worthy of a royal banquet.</p>
+ <p class="pron-note pron">Hold the stressed <span class="rs">OO</span> as in <i>FOOD</i> long and tense with tightly rounded lips pushed forward, and keep the <span class="rs">i</span> in <i>SHIP</i> short and relaxed in the first syllable.</p>
+ </article>
+
+ <article class="vcard" id="w-renown">
+ <div class="vtop"><h3>renown</h3><span class="pos">noun</span>
+ <button type="button" class="say" data-a="glo-06" data-say="renown"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z M11 5.5a3.5 3.5 0 0 1 0 5" stroke="currentColor" fill="none" stroke-width="1.4"/></svg>Hear it</button></div>
+ <div class="pron-line pron"><span class="rs">rih-NOWN</span></div>
+ <p class="def">The state of being widely known and admired for a special quality or achievement.</p>
+ <p class="ex"><button type="button" class="ex-btn" data-a="exp-06" data-say="Volcanic vineyards on Mount Etna have gained worldwide renown for their crisp, mineral-driven wines." aria-label="Hear the example"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button>Volcanic vineyards on Mount Etna have gained worldwide renown for their crisp, mineral-driven wines.</p>
+ <p class="pron-note pron">Start the stressed <span class="rs">OW</span> as in <i>MOUTH</i> with a wide, open jaw before rounding your lips smoothly as if blowing out a candle.</p>
+ </article>
+
+ <article class="vcard" id="w-distinctive">
+ <div class="vtop"><h3>distinctive</h3><span class="pos">adjective</span>
+ <button type="button" class="say" data-a="glo-07" data-say="distinctive"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z M11 5.5a3.5 3.5 0 0 1 0 5" stroke="currentColor" fill="none" stroke-width="1.4"/></svg>Hear it</button></div>
+ <div class="pron-line pron"><span class="rs">dih-STINK-tiv</span></div>
+ <p class="def">Having a special quality that makes something easy to recognise and different from others.</p>
+ <p class="ex"><button type="button" class="ex-btn" data-a="exp-07" data-say="Bronte pistachios have a distinctive emerald colour and a rich, slightly sweet flavour." aria-label="Hear the example"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button>Bronte pistachios have a distinctive emerald colour and a rich, slightly sweet flavour.</p>
+ <p class="pron-note pron">All three syllables use the relaxed <span class="rs">ih</span> sound as in <i>SHIP</i>—keep your lips completely neutral with no smile, rather than tightening towards an Italian <i>i</i>.</p>
+ </article>
+
+ <article class="vcard" id="w-gravitate">
+ <div class="vtop"><h3>gravitate</h3><span class="pos">verb</span>
+ <button type="button" class="say" data-a="glo-08" data-say="to gravitate"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z M11 5.5a3.5 3.5 0 0 1 0 5" stroke="currentColor" fill="none" stroke-width="1.4"/></svg>Hear it</button></div>
+ <div class="pron-line pron"><span class="rs">GRAV-ih-tayt</span></div>
+ <p class="def">To move naturally towards a place, person, or activity that attracts you.</p>
+ <p class="ex"><button type="button" class="ex-btn" data-a="exp-08" data-say="Every evening, townspeople gravitate towards the main square for gelato and conversation." aria-label="Hear the example"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button>Every evening, townspeople gravitate towards the main square for gelato and conversation.</p>
+ <p class="pron-note pron">Open your jaw wide for the stressed <span class="rs">A</span> as in <i>HAT</i>, and let the final <span class="rs">ay</span> as in <i>EIGHT</i> glide upwards towards a near-smile.</p>
+ </article>
+
+ <article class="vcard" id="w-embody">
+ <div class="vtop"><h3>embody</h3><span class="pos">verb</span>
+ <button type="button" class="say" data-a="glo-09" data-say="to embody"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z M11 5.5a3.5 3.5 0 0 1 0 5" stroke="currentColor" fill="none" stroke-width="1.4"/></svg>Hear it</button></div>
+ <div class="pron-line pron"><span class="rs">im-BOD-ee</span></div>
+ <p class="def">To represent or express a quality or idea in a clear, visible way.</p>
+ <p class="ex"><button type="button" class="ex-btn" data-a="exp-09" data-say="Sharing freshly baked bread with strangers embodies the spirit of Sicilian hospitality." aria-label="Hear the example"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button>Sharing freshly baked bread with strangers embodies the spirit of Sicilian hospitality.</p>
+ <p class="pron-note pron">Keep the stressed <span class="rs">O</span> as in <i>BOTTLE</i> short and open at the back of the mouth, and finish on the short, light <span class="rs">ee</span>, as at the end of <i>HAPPY</i>.</p>
+ </article>
+ </div>
+ </section>
+
+ <section id="grammar">
+ <div class="sec-head"><div class="label">Grammar spotlight</div><h2>Indefinite pronouns</h2></div>
+ <p class="intro">The passage uses indefinite pronouns to make sweeping statements about Sicilian food, cooks, and guests without naming a specific person or dish. All indefinite pronouns take a third-person singular verb: <span class="ok">Everyone loves fresh cannoli.</span> ✓ <span class="no">Everyone love fresh cannoli.</span> ✗</p>
+
+ <div class="mgrid">
+ <div class="mcard"><h3>every-</h3><div class="use">all people or things</div>
+ <p><q>…why <span class="m">everybody</span> treats Sicilian pastry-making as a serious craft.</q></p>
+ <p>Refers to every person or item in a group as a whole, always with a singular verb.</p></div>
+
+ <div class="mcard"><h3>some-</h3><div class="use">unspecified positive</div>
+ <p><q>Whenever <span class="m">someone</span> cracks through that crunchy shell…</q></p>
+ <p>Refers to an unnamed person or thing, most often in affirmative statements.</p></div>
+
+ <div class="mcard"><h3>any-</h3><div class="use">unrestricted or negative</div>
+ <p><q>…<span class="m">anyone</span> wandering through these morning markets discovers…</q></p>
+ <p>Means it does not matter which person or thing, or follows a negative verb or question.</p></div>
+
+ <div class="mcard"><h3>no-</h3><div class="use">zero quantity</div>
+ <p><q>…<span class="m">no one</span> ever leaves a Sicilian gathering feeling hungry…</q></p>
+ <p>Carries a negative meaning on its own, so the verb stays affirmative.</p></div>
+ </div>
+
+ <div class="callout c-teal"><strong>The rule</strong>
+ <p>Indefinite pronouns combine <em>every-</em>, <em>some-</em>, <em>any-</em>, or <em>no-</em> with <em>-body</em>, <em>-one</em>, or <em>-thing</em> to refer to people or things in general. Even when the meaning is plural—as with <em>everyone</em> or <em>everybody</em>—the verb is always singular.</p></div>
+
+ <div class="callout c-amber"><strong>Watch out</strong>
+ <p>In Italian, negative pronouns are paired with a negative verb (<em>Non c'è niente</em>; <em>Non ho visto nessuno</em>). In English, <em>nobody</em>, <em>no one</em>, and <em>nothing</em> already make the clause negative—pair them with a positive verb, or use <em>anybody</em>, <em>anyone</em>, or <em>anything</em> after a negative verb.</p>
+ <p><span class="ok">There is nothing left on the platter. / There isn't anything left on the platter.</span> ✓<br><span class="no">There isn't nothing left on the platter.</span> ✗</p></div>
+
+ <div class="callout c-plum"><strong>Language note</strong>
+ <p><em>Everyone</em> and <em>everybody</em> have the same meaning, as do <em>no one</em> and <em>nobody</em> (note that <em>no one</em> is always written as two words). Although the verb is singular, British English regularly uses <em>they</em>, <em>them</em>, or <em>their</em> later in the sentence to refer back: <em>If anyone arrives early, offer them an arancino.</em></p></div>
+
+ <div class="tbl">
+ <table>
+ <thead><tr><th>In the passage</th><th>Pronoun</th><th>Reference / Meaning</th></tr></thead>
+ <tbody>
+ <tr><td>transforming <span class="m">everything</span> from savoury stews to festive sweets</td><td>everything</td><td>all dishes and foods</td></tr>
+ <tr><td><span class="m">nobody</span> can define Sicilian cooking through a single dish</td><td>nobody</td><td>no person at all</td></tr>
+ <tr><td><span class="m">anyone</span> wandering through these morning markets discovers</td><td>anyone</td><td>any visitor, without restriction</td></tr>
+ <tr><td>discovers <span class="m">something</span> freshly prepared from simple local ingredients</td><td>something</td><td>an unspecified snack or dish</td></tr>
+ <tr><td>where <span class="m">nothing</span> edible is ever discarded</td><td>nothing</td><td>no edible ingredient at all</td></tr>
+ <tr><td>ensuring that <span class="m">everyone</span> at the table tastes the clean brightness</td><td>everyone</td><td>all people seated at the table</td></tr>
+ <tr><td>Whenever <span class="m">someone</span> cracks through that crunchy shell</td><td>someone</td><td>an unspecified customer</td></tr>
+ <tr><td>why <span class="m">everybody</span> treats Sicilian pastry-making as a serious craft</td><td>everybody</td><td>all people who taste it</td></tr>
+ <tr><td><span class="m">no one</span> ever leaves a Sicilian gathering feeling hungry</td><td>no one</td><td>not a single guest</td></tr>
+ <tr><td>offers <span class="m">everything</span> a curious traveller could hope to experience</td><td>everything</td><td>all the experiences listed after the colon</td></tr>
+ </tbody>
+ </table>
+ </div>
+ <p class="refs">See Units 85 and 86.</p>
+ </section>
+
+ <footer>The passage, key words and examples are recorded in standard British English (Received Pronunciation), with the Italian names said the Italian way. If a recording can't play, your browser's built-in voice reads the text instead; Chrome, Safari and Edge give the best results.</footer>
+ <div class="toast" id="toast" role="status" hidden>Your browser's built-in voice isn't available here. Try opening this page in Chrome, Safari, or Edge for British English audio.</div>
+</div>
+
+<script>
+(function(){
+  var V = 'f';
+  var rate = 1, steady = false;
+  var page = document.getElementById('page');
+  var paras = Array.prototype.slice.call(document.querySelectorAll('#passage p'));
+  var clipCache = {}, clipAudio = null, playing = false, idx = 0, token = 0;
+
+  var AUDIO = ["audio/exp-01-f.mp3", "audio/exp-02-f.mp3", "audio/exp-03-f.mp3", "audio/exp-04-f.mp3", "audio/exp-05-f.mp3", "audio/exp-06-f.mp3", "audio/exp-07-f.mp3", "audio/exp-08-f.mp3", "audio/exp-09-f.mp3", "audio/glo-01-f.mp3", "audio/glo-02-f.mp3", "audio/glo-03-f.mp3", "audio/glo-04-f.mp3", "audio/glo-05-f.mp3", "audio/glo-06-f.mp3", "audio/glo-07-f.mp3", "audio/glo-08-f.mp3", "audio/glo-09-f.mp3", "audio/rdg-01-f-s.mp3", "audio/rdg-01-f.mp3", "audio/rdg-02-f-s.mp3", "audio/rdg-02-f.mp3", "audio/rdg-03-f-s.mp3", "audio/rdg-03-f.mp3", "audio/rdg-04-f-s.mp3", "audio/rdg-04-f.mp3", "audio/rdg-05-f-s.mp3", "audio/rdg-05-f.mp3"];
+  var have = {}; AUDIO.forEach(function(f){ have[f] = true; });
+  var EMB = window.AUDIO_EMBED || {};
+  function getAudio(src){ return clipCache[src] || (clipCache[src] = new Audio(EMB[src] || src)); }
+  var toast = document.getElementById('toast'), toastT = null;
+  function notice(){
+    toast.hidden = false; clearTimeout(toastT);
+    toastT = setTimeout(function(){ toast.hidden = true; }, 7000);
+  }
+  function pickVoice(){
+    var vs = speechSynthesis.getVoices().filter(function(v){ return /^en[-_]GB/i.test(v.lang); });
+    return vs.find(function(v){ return /Google|Natural|Online/.test(v.name); }) || vs[0] || null;
+  }
+  function speakFallback(text, r, onend, my){
+    var ss = window.speechSynthesis;
+    if (!ss || typeof SpeechSynthesisUtterance === 'undefined') { notice(); if (onend) onend(); return; }
+    var parts = text.match(/[^.!?]+[.!?]+\S*\s*|[^.!?]+$/g) || [text];
+    var v = pickVoice(), i = 0, started = false;
+    function next(){
+      if (my !== token) return;
+      if (i >= parts.length) { if (onend) onend(); return; }
+      var u = new SpeechSynthesisUtterance(parts[i++].trim());
+      u.lang = 'en-GB'; u.rate = 0.92 * r; if (v) u.voice = v;
+      u.onstart = function(){ started = true; };
+      u.onend = next;
+      u.onerror = function(e){ if (e.error !== 'interrupted' && e.error !== 'canceled') notice(); };
+      ss.speak(u);
+      if (ss.paused) ss.resume();
+    }
+    next();
+    setTimeout(function(){ if (my === token && !started && !ss.speaking) notice(); }, 2000);
+  }
+  function stopAll(){
+    token++;
+    if (clipAudio) { try { clipAudio.pause(); } catch(e){} clipAudio.onended = null; }
+    var ss = window.speechSynthesis;
+    if (ss && (ss.speaking || ss.pending)) ss.cancel();
+  }
+  function playClip(id, text, slow, onend){
+    stopAll(); var my = token;
+    var done = function(){ if (my === token && onend) onend(); };
+    var slowF = 'audio/' + id + '-' + V + '-s.mp3', normF = 'audio/' + id + '-' + V + '.mp3';
+    var src = (slow && have[slowF]) ? slowF : (have[normF] ? normF : null);
+    var r = (slow && src !== slowF) ? 0.9 : 1;
+    if (!src) { speakFallback(text, r, done, my); return; }
+    var a = getAudio(src); clipAudio = a;
+    a.currentTime = 0; a.playbackRate = r; a.preservesPitch = true; a.onended = done;
+    a.play().catch(function(){ if (my === token) speakFallback(text, r, done, my); });
+  }
+  function paraText(p){ return p.textContent.replace(/\s+/g,' ').trim(); }
+
+  var playBtn = document.getElementById('playAll'), playLabel = document.getElementById('playLabel'),
+      playIcon = document.getElementById('playIcon'), status = document.getElementById('status');
+  function setUI(){
+    playLabel.textContent = playing ? 'Pause' : (idx > 0 ? 'Resume' : 'Play passage');
+    playIcon.innerHTML = playing ? '<path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/>' : '<path d="M4 2.5v11l9-5.5z"/>';
+    playBtn.setAttribute('aria-label', playing ? 'Pause the passage' : 'Play the passage');
+    paras.forEach(function(p, i){ p.classList.toggle('now', playing && i === idx); });
+    status.textContent = playing ? 'Paragraph ' + (idx+1) + ' of ' + paras.length : (idx > 0 ? 'Paused at paragraph ' + (idx+1) : paras.length + ' paragraphs');
+  }
+  function runFrom(i, single){
+    idx = i; playing = true; setUI();
+    paras[i].scrollIntoView({block:'nearest', behavior:'smooth'});
+    playClip(paras[i].id, paraText(paras[i]), steady, function(){
+      if (single || i + 1 >= paras.length) { playing = false; idx = 0; setUI(); return; }
+      setTimeout(function(){ if (playing) runFrom(i + 1, false); }, 700);
+    });
+  }
+  playBtn.addEventListener('click', function(){
+    if (playing) { stopAll(); playing = false; setUI(); return; }
+    runFrom(idx, false);
+  });
+  document.querySelectorAll('.pbtn').forEach(function(b){
+    b.addEventListener('click', function(e){ e.stopPropagation(); runFrom(+b.dataset.p, true); });
+  });
+
+  function seg(onBtn, offBtn, val){ onBtn.setAttribute('aria-pressed','true'); offBtn.setAttribute('aria-pressed','false'); steady = val; }
+  var sN = document.getElementById('spdN'), sS = document.getElementById('spdS');
+  sN.addEventListener('click', function(){ seg(sN, sS, false); });
+  sS.addEventListener('click', function(){ seg(sS, sN, true); });
+
+  function toggle(btnId, cls, onOff){
+    var b = document.getElementById(btnId);
+    b.addEventListener('click', function(){
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', String(on));
+      onOff(on);
+    });
+  }
+  toggle('togV', 'show-vocab', function(on){ page.classList.toggle('show-vocab', on); });
+  toggle('togM', 'show-modal', function(on){ page.classList.toggle('show-modal', on); });
+  toggle('togP', 'no-pron', function(on){ page.classList.toggle('no-pron', !on); });
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-a]');
+    if (b) { playing = false; setUI(); playClip(b.dataset.a, b.dataset.say, false); }
+  });
+  function goWord(el){
+    var card = document.getElementById('w-' + el.dataset.v); if (!card) return;
+    card.scrollIntoView({block:'center', behavior:'smooth'});
+    card.classList.add('flash'); setTimeout(function(){ card.classList.remove('flash'); }, 1600);
+  }
+  document.querySelectorAll('.passage .v').forEach(function(el){
+    el.addEventListener('click', function(){ goWord(el); });
+    el.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goWord(el); } });
+  });
+  if (window.speechSynthesis) speechSynthesis.getVoices();
+})();
+</script>
+</body>
+</html>
