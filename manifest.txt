@@ -1,5 +1,1 @@
-flavours-of-italy/calabria/calabria.txt
-flavours-of-italy/emilia-romagna/emilia-romagna.txt
-flavours-of-italy/puglia/puglia.txt
-flavours-of-italy/sicily/sicily.txt
-flavours-of-italy/veneto/veneto.txt
+flavours-of-italy/flavours-of-italy.txt
